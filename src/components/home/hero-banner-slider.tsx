@@ -96,7 +96,7 @@ export function HeroBannerSlider({ banners }: { banners: Banner[] }) {
                 alt={alt}
                 fill
                 priority={index === 0}
-                sizes="100vw"
+                sizes="100%"
                 className="object-cover"
               />
             </motion.div>

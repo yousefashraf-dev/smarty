@@ -26,7 +26,14 @@ export const serverEnv = {
     return requiredServer("FIREBASE_CLIENT_EMAIL");
   },
   get firebasePrivateKey(): string {
-    return requiredServer("FIREBASE_PRIVATE_KEY").replace(/\\n/g, "\n");
+    let key = requiredServer("FIREBASE_PRIVATE_KEY");
+    // Remove any carriage returns
+    key = key.replace(/\r/g, "");
+    // Ensure \\n escapes are converted to actual newlines
+    key = key.replace(/\\n/g, "\n");
+    // Strip any leading/trailing whitespace
+    key = key.trim();
+    return key;
   },
   get firebaseStorageBucket(): string {
     return process.env.FIREBASE_STORAGE_BUCKET ?? "";

@@ -54,7 +54,13 @@ function init() {
 
   const projectId = required("FIREBASE_PROJECT_ID");
   const clientEmail = required("FIREBASE_CLIENT_EMAIL");
-  const privateKey = required("FIREBASE_PRIVATE_KEY").replace(/\\n/g, "\n");
+  let privateKey = required("FIREBASE_PRIVATE_KEY");
+    // Remove any carriage returns
+    privateKey = privateKey.replace(/\r/g, "");
+    // Ensure \\n escapes are converted to actual newlines
+    privateKey = privateKey.replace(/\\n/g, "\n");
+    // Strip any leading/trailing whitespace
+    privateKey = privateKey.trim();
 
   return initializeApp({
     credential: cert({ projectId, clientEmail, privateKey }),
