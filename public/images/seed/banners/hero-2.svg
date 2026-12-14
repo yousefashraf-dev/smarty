@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 840" width="1920" height="840" role="img" aria-label="Smart lock and security scene">
+  <defs>
+    <linearGradient id="h2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#082a47"/>
+      <stop offset=".55" stop-color="#0b4a7d"/>
+      <stop offset="1" stop-color="#0066cc"/>
+    </linearGradient>
+    <radialGradient id="h2glow" cx="68%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#a8cbf7" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#a8cbf7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h2metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4ff"/>
+      <stop offset=".5" stop-color="#cfe3fb"/>
+      <stop offset="1" stop-color="#6ba6ee"/>
+    </linearGradient>
+    <linearGradient id="h2glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".04"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="840" fill="url(#h2bg)"/>
+  <circle cx="1320" cy="360" r="520" fill="url(#h2glow)"/>
+  <circle cx="1320" cy="420" r="360" fill="none" stroke="#cfe3fb" stroke-opacity=".18" stroke-width="2"/>
+  <circle cx="1320" cy="420" r="270" fill="none" stroke="#cfe3fb" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="1320" cy="420" r="180" fill="none" stroke="#cfe3fb" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M0 640c300-160 600-190 900-130s620 150 1020 60v270H0Z" fill="#061f33" opacity=".45"/>
+  <g transform="translate(1120 120)">
+    <rect x="0" y="0" width="380" height="600" rx="80" fill="#061f33" opacity=".55"/>
+    <rect x="18" y="18" width="344" height="564" rx="66" fill="url(#h2metal)"/>
+    <rect x="52" y="70" width="276" height="200" rx="40" fill="#082a47" opacity=".9"/>
+    <circle cx="190" cy="170" r="62" fill="none" stroke="#a8cbf7" stroke-width="6" opacity=".8"/>
+    <circle cx="190" cy="170" r="34" fill="none" stroke="#a8cbf7" stroke-width="6" opacity=".55"/>
+    <circle cx="190" cy="170" r="12" fill="#a8cbf7"/>
+    <rect x="90" y="310" width="200" height="24" rx="12" fill="#082a47" opacity=".25"/>
+    <g fill="#082a47" opacity=".22">
+      <circle cx="100" cy="380" r="22"/>
+      <circle cx="160" cy="380" r="22"/>
+      <circle cx="220" cy="380" r="22"/>
+      <circle cx="280" cy="380" r="22"/>
+      <circle cx="100" cy="440" r="22"/>
+      <circle cx="160" cy="440" r="22"/>
+      <circle cx="220" cy="440" r="22"/>
+      <circle cx="280" cy="440" r="22"/>
+      <circle cx="100" cy="500" r="22"/>
+      <circle cx="160" cy="500" r="22"/>
+      <circle cx="220" cy="500" r="22"/>
+      <circle cx="280" cy="500" r="22"/>
+    </g>
+    <circle cx="190" cy="380" r="18" fill="#0071e3"/>
+    <circle cx="250" cy="440" r="18" fill="#0071e3"/>
+    <circle cx="130" cy="500" r="18" fill="#0071e3"/>
+  </g>
+  <g transform="translate(260 220)">
+    <rect x="0" y="0" width="360" height="150" rx="34" fill="url(#h2glass)" stroke="#ffffff" stroke-opacity=".2"/>
+    <circle cx="70" cy="75" r="30" fill="#a8cbf7" opacity=".25"/>
+    <path d="M56 75l10 10 20-24" fill="none" stroke="#a8cbf7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="120" y="50" width="170" height="16" rx="8" fill="#ffffff" opacity=".55"/>
+    <rect x="120" y="80" width="120" height="12" rx="6" fill="#ffffff" opacity=".28"/>
+  </g>
+  <g transform="translate(320 440)">
+    <rect x="0" y="0" width="300" height="140" rx="32" fill="url(#h2glass)" stroke="#ffffff" stroke-opacity=".18"/>
+    <circle cx="70" cy="70" r="30" fill="#a8cbf7" opacity=".18"/>
+    <path d="M58 70a12 12 0 0 1 24 0v14H58Z" fill="none" stroke="#a8cbf7" stroke-width="5"/>
+    <rect x="120" y="46" width="130" height="14" rx="7" fill="#ffffff" opacity=".5"/>
+    <rect x="120" y="74" width="90" height="12" rx="6" fill="#ffffff" opacity=".25"/>
+  </g>
+</svg>

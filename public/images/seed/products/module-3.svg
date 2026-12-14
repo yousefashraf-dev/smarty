@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="192 248 816 816" width="816" height="816" role="img" aria-label="Smarty module product placeholder">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#f7f9fc"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="600" cy="942" rx="238" ry="30" fill="#0D1411" opacity=".045"/>
+  <g transform="translate(600 600) scale(1.24) translate(-600 -600)">
+
+      <rect x="386" y="392" width="428" height="326" rx="22" fill="url(#plate)" stroke="#0D1411" stroke-opacity=".72" stroke-width="5"/>
+      <rect x="430" y="438" width="152" height="74" rx="8" fill="#FFFFFF" stroke="#0D1411" stroke-opacity=".5" stroke-width="3"/>
+      <rect x="618" y="438" width="152" height="74" rx="8" fill="#FFFFFF" stroke="#0D1411" stroke-opacity=".5" stroke-width="3"/>
+      <path d="M470 512v96M516 512v96M684 512v96M730 512v96" stroke="#0D1411" stroke-opacity=".55" stroke-width="4"/>
+      <circle cx="600" cy="574" r="8" fill="#0071e3"/>
+      <circle cx="600" cy="652" r="17" fill="none" stroke="#0D1411" stroke-opacity=".35" stroke-width="4"/>
+      <path d="M348 455h-56v170M852 455h56v170" fill="none" stroke="#0D1411" stroke-opacity=".16" stroke-width="4"/>
+    
+  </g>
+</svg>

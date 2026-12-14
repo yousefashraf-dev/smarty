@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// Smarty — Firebase Storage rules.
+//
+// Primary image pipeline uses Cloudinary via signed server-side uploads.
+// These rules exist so Firebase Storage can be enabled as a drop-in
+// alternative through `lib/storage.ts` without any rule changes.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function underLimit() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Public read for storefront imagery.
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isImage() && underLimit();
+    }
+
+    match /brands/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isImage() && underLimit();
+    }
+
+    match /partners/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isImage() && underLimit();
+    }
+
+    match /banners/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isImage() && underLimit();
+    }
+
+    match /categories/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isImage() && underLimit();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

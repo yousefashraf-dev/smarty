@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="186 167 828 828" width="828" height="828" role="img" aria-label="Smarty camera product placeholder">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#f7f9fc"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="600" cy="942" rx="238" ry="30" fill="#0D1411" opacity=".045"/>
+  <g transform="translate(600 600) scale(1.24) translate(-600 -600)">
+
+      <rect x="390" y="330" width="420" height="330" rx="110" fill="url(#plate)" stroke="#0D1411" stroke-opacity=".72" stroke-width="5"/>
+      <circle cx="600" cy="496" r="128" fill="#FFFFFF" stroke="#0D1411" stroke-opacity=".62" stroke-width="5"/>
+      <circle cx="600" cy="496" r="82" fill="none" stroke="#0D1411" stroke-opacity=".55" stroke-width="5"/>
+      <circle cx="600" cy="496" r="44" fill="none" stroke="#0D1411" stroke-opacity=".22" stroke-width="4"/>
+      <circle cx="600" cy="496" r="7" fill="#0071e3"/>
+      <path d="M484 300c34-38 198-38 232 0" fill="none" stroke="#0D1411" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+      <path d="M600 660v74c0 38 58 66 118 66" fill="none" stroke="#0D1411" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+      <path d="M718 780h64" stroke="#0D1411" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="704" cy="780" r="5" fill="#0071e3"/>
+    
+  </g>
+</svg>

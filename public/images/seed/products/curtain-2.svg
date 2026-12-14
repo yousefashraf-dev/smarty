@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="217 262 730 730" width="730" height="730" role="img" aria-label="Smarty curtain product placeholder">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#f7f9fc"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="600" cy="942" rx="238" ry="30" fill="#0D1411" opacity=".045"/>
+  <g transform="rotate(-7 600 600) translate(12 22)">
+
+      <path d="M300 332h600" stroke="#0D1411" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+      <rect x="282" y="300" width="54" height="64" rx="10" fill="#FFFFFF" stroke="#0D1411" stroke-opacity=".68" stroke-width="4"/>
+      <rect x="864" y="300" width="54" height="64" rx="10" fill="#FFFFFF" stroke="#0D1411" stroke-opacity=".68" stroke-width="4"/>
+      <rect x="482" y="280" width="236" height="132" rx="56" fill="url(#plate)" stroke="#0D1411" stroke-opacity=".72" stroke-width="5"/>
+      <circle cx="600" cy="346" r="28" fill="#FFFFFF" stroke="#0D1411" stroke-opacity=".48" stroke-width="4"/>
+      <circle cx="600" cy="346" r="6" fill="#0071e3"/>
+      <path d="M338 360v432c48-44 78-88 88-132 13 42 42 87 88 132 44-46 70-90 86-132 16 42 44 88 88 132 42-48 48-94 12-132" fill="none" stroke="#0D1411" stroke-opacity=".24" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M600 412v292" stroke="#0D1411" stroke-opacity=".14" stroke-width="3" stroke-dasharray="10 14"/>
+    
+  </g>
+</svg>

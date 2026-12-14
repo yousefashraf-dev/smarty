@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="villa project">
+  <defs>
+    <linearGradient id="wall-villa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#eef3fa"/>
+    </linearGradient>
+    <linearGradient id="floor-villa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9edf3"/>
+      <stop offset="1" stop-color="#dfe5ee"/>
+    </linearGradient>
+    <linearGradient id="window-villa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dceaf9"/>
+      <stop offset="1" stop-color="#f2f8ff"/>
+    </linearGradient>
+    <radialGradient id="lamp-villa" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe7b8" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffe7b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#wall-villa)"/>
+  <rect y="560" width="1200" height="240" fill="url(#floor-villa)"/>
+  <rect y="556" width="1200" height="8" fill="#d8dfe9"/>
+<rect x="150" y="180" width="300" height="320" rx="10" fill="url(#window-villa)" stroke="#c9d6e6" stroke-width="5"/>
+<rect x="297.0" y="180" width="6" height="320" fill="#dfe7f1"/>
+<rect x="136" y="500" width="328" height="12" rx="6" fill="#dfe5ee"/>
+<rect x="790" y="180" width="300" height="320" rx="10" fill="url(#window-villa)" stroke="#c9d6e6" stroke-width="5"/>
+<rect x="937.0" y="180" width="6" height="320" fill="#dfe7f1"/>
+<rect x="776" y="500" width="328" height="12" rx="6" fill="#dfe5ee"/>
+<rect x="575" y="340" width="50" height="82" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="3"/>
+  <rect x="583" y="350" width="34" height="27" rx="5" fill="#dfe7f2"/>
+  <circle cx="613" cy="410" r="4" fill="#0071e3"/>
+<ellipse cx="600" cy="700" rx="330" ry="54" fill="#ffffff" opacity=".8"/>
+<ellipse cx="600.0" cy="672" rx="240.0" ry="14" fill="#1d1d1f" opacity=".08"/>
+  <rect x="360" y="514" width="480" height="146" rx="22" fill="#cbd8e8"/>
+  <rect x="376" y="480" width="448" height="132" rx="18" fill="#dfe7f2"/>
+  <rect x="386" y="502" width="204.0" height="102" rx="12" fill="#ffffff" opacity=".55"/>
+  <rect x="600.0" y="502" width="204.0" height="102" rx="12" fill="#ffffff" opacity=".4"/>
+  <rect x="360" y="510" width="46" height="150" rx="14" fill="#cbd8e8"/>
+  <rect x="794" y="510" width="46" height="150" rx="14" fill="#cbd8e8"/>
+  <rect x="378" y="642" width="10" height="22" rx="4" fill="#cbb69a"/>
+  <rect x="812" y="642" width="10" height="22" rx="4" fill="#cbb69a"/>
+<ellipse cx="650.0" cy="734" rx="130.0" ry="10" fill="#1d1d1f" opacity=".07"/>
+  <rect x="520" y="700" width="260" height="16" rx="8" fill="#e2d2bc"/>
+  <rect x="542" y="716" width="8" height="34" fill="#cbb69a"/>
+  <rect x="750" y="716" width="8" height="34" fill="#cbb69a"/>
+  <rect x="634.0" y="688" width="32" height="12" rx="3" fill="#cfe3fb"/>
+<ellipse cx="90" cy="624" rx="38" ry="8" fill="#1d1d1f" opacity=".08"/>
+  <path d="M64 622 L116 622 L108 570 L72 570 Z" fill="#e8ecef" stroke="#cdd5df" stroke-width="3"/>
+  <path d="M90 572 C84 518 44 508 38 464 C76 468 90 504 90 572 Z" fill="#8fae88"/>
+  <path d="M90 572 C98 526 134 516 146 474 C106 472 92 510 90 572 Z" fill="#6f916c"/>
+  <path d="M90 572 C88 504 68 464 84 432 C108 464 98 506 90 572 Z" fill="#8fae88"/>
+<ellipse cx="1150" cy="470" rx="135.0" ry="99.0" fill="url(#lamp-villa)"/>
+  <rect x="1147" y="470" width="6" height="81.0" fill="#b9bfc9"/>
+  <ellipse cx="1150" cy="562" rx="34" ry="7" fill="#1d1d1f" opacity=".08"/>
+  <path d="M1116 476 L1184 476 L1174 412 L1126 412 Z" fill="#f7e6c8" stroke="#e5cfae" stroke-width="3"/>
+</svg>

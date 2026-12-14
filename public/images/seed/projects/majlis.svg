@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="majlis project">
+  <defs>
+    <linearGradient id="wall-majlis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#eef3fa"/>
+    </linearGradient>
+    <linearGradient id="floor-majlis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9edf3"/>
+      <stop offset="1" stop-color="#dfe5ee"/>
+    </linearGradient>
+    <linearGradient id="window-majlis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dceaf9"/>
+      <stop offset="1" stop-color="#f2f8ff"/>
+    </linearGradient>
+    <radialGradient id="lamp-majlis" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe7b8" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffe7b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#wall-majlis)"/>
+  <rect y="560" width="1200" height="240" fill="url(#floor-majlis)"/>
+  <rect y="556" width="1200" height="8" fill="#d8dfe9"/>
+<path d="M420 560 L420 300 A180 180 0 0 1 780 300 L780 560 Z" fill="#eaf1fa" stroke="#d7e2ef" stroke-width="4"/>
+<path d="M460 560 L460 320 A140 140 0 0 1 740 320 L740 560 Z" fill="#f8fbff"/>
+<rect x="596" y="240" width="8" height="120" fill="#c9d6e6"/>
+<path d="M552 330 L648 330 L630 400 L570 400 Z" fill="#f7e6c8" stroke="#e5cfae" stroke-width="3"/>
+<circle cx="600" cy="430" r="96" fill="#ffe7b8" opacity=".3"/>
+<ellipse cx="600" cy="706" rx="380" ry="50" fill="#ffffff" opacity=".8"/>
+<rect x="180" y="520" width="300" height="90" rx="18" fill="#dfe7f2"/>
+<rect x="200" y="498" width="260" height="42" rx="14" fill="#cbd8e8"/>
+<rect x="720" y="520" width="300" height="90" rx="18" fill="#dfe7f2"/>
+<rect x="740" y="498" width="260" height="42" rx="14" fill="#cbd8e8"/>
+<rect x="236" y="470" width="56" height="34" rx="10" fill="#ffffff"/>
+<rect x="908" y="470" width="56" height="34" rx="10" fill="#ffffff"/>
+<ellipse cx="452" cy="682" rx="58" ry="22" fill="#dfe7f2" stroke="#cdd9e8" stroke-width="3"/>
+<ellipse cx="748" cy="682" rx="58" ry="22" fill="#dfe7f2" stroke="#cdd9e8" stroke-width="3"/>
+<ellipse cx="600.0" cy="734" rx="90.0" ry="10" fill="#1d1d1f" opacity=".07"/>
+  <rect x="510" y="700" width="180" height="16" rx="8" fill="#e2d2bc"/>
+  <rect x="532" y="716" width="8" height="34" fill="#cbb69a"/>
+  <rect x="660" y="716" width="8" height="34" fill="#cbb69a"/>
+  <rect x="584.0" y="688" width="32" height="12" rx="3" fill="#cfe3fb"/>
+<ellipse cx="1080" cy="664" rx="38" ry="8" fill="#1d1d1f" opacity=".08"/>
+  <path d="M1054 662 L1106 662 L1098 610 L1062 610 Z" fill="#e8ecef" stroke="#cdd5df" stroke-width="3"/>
+  <path d="M1080 612 C1074 558 1034 548 1028 504 C1066 508 1080 544 1080 612 Z" fill="#8fae88"/>
+  <path d="M1080 612 C1088 566 1124 556 1136 514 C1096 512 1082 550 1080 612 Z" fill="#6f916c"/>
+  <path d="M1080 612 C1078 544 1058 504 1074 472 C1098 504 1088 546 1080 612 Z" fill="#8fae88"/>
+</svg>

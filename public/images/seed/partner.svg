@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160" role="img" aria-label="Smarty partner logo placeholder">
+  <rect width="480" height="160" rx="24" fill="#ffffff"/>
+  <rect x="1" y="1" width="478" height="158" rx="23" fill="none" stroke="#C9A96E" stroke-opacity=".3"/>
+  <circle cx="86" cy="80" r="30" fill="#0B5D5E" opacity=".9"/>
+  <path d="M70 86a20 20 0 0 1 32 0M77 93a10 10 0 0 1 18 0" fill="none" stroke="#CFF5F0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="86" cy="90" r="4" fill="#C9A96E"/>
+  <text x="140" y="80" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2" fill="#0B5D5E">PARTNER</text>
+  <text x="140" y="110" font-family="Manrope, Arial, sans-serif" font-size="15" letter-spacing="6" fill="#5B6B69" opacity=".8">SMARTY</text>
+</svg>

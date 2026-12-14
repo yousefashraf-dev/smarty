@@ -1,0 +1,762 @@
+{
+  "meta": {
+    "title": "Smarty | A smarter home",
+    "description": "Smart switches, sensors and lighting for a calmer home."
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "brands": "Brands",
+    "about": "About",
+    "contact": "Contact",
+    "protocols": "Protocols",
+    "installations": "Installations",
+    "experience": "3D Demo"
+  },
+  "common": {
+    "search": "Search",
+    "searchPlaceholder": "Search products",
+    "cart": "Cart",
+    "openCart": "Open cart",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "loading": "Loading",
+    "viewAll": "View all",
+    "shopNow": "Shop",
+    "whatsapp": "Order on WhatsApp",
+    "currency": "EGP",
+    "skipToContent": "Skip to content",
+    "backHome": "Back to home",
+    "comingSoon": "Coming soon",
+    "comingSoonDescription": "This page is being prepared.",
+    "heroRegion": "Store banners",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "slideLabel": "Slide {number}"
+  },
+  "language": {
+    "ar": "العربية",
+    "en": "English",
+    "switch": "Switch language"
+  },
+  "header": {
+    "brandTagline": "A smarter home",
+    "announcement": "Delivery and installation across Egypt — authorized warranty"
+  },
+  "footer": {
+    "description": "Smart switches, sensors and lighting, with warranty and installation.",
+    "quickLinks": "Links",
+    "help": "Help",
+    "contact": "Contact",
+    "hours": "Hours",
+    "hoursValue": "Sat to Thu, 10 am to 8 pm",
+    "followUs": "Follow us",
+    "rights": "All rights reserved",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "returns": "Returns",
+    "shipping": "Shipping",
+    "wifiVsZigbee": "Wi-Fi vs Zigbee",
+    "about": "About Smarty",
+    "protocols": "Protocols",
+    "installations": "Installations",
+    "dashboard": "Dashboard"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Smart living, simplified",
+      "title": "Your home.",
+      "titleAccent": "One touch smarter.",
+      "subtitle": "Smart switches, sensors and control for modern homes.",
+      "ctaShop": "Shop",
+      "ctaContact": "WhatsApp consult",
+      "scroll": "Explore the collection",
+      "imageAlt": "A smart switch on a white background"
+    },
+    "trust": {
+      "warranty": "Authorized warranty",
+      "warrantyText": "Genuine warranty on every device.",
+      "install": "Professional install",
+      "installText": "A specialist team sets it up.",
+      "delivery": "Delivery across Egypt",
+      "deliveryText": "Fast shipping to your door.",
+      "support": "Technical support",
+      "supportText": "Help before and after you buy."
+    },
+    "categories": {
+      "eyebrow": "Shop by type",
+      "title": "For every room",
+      "description": "Pick the category that fits your space.",
+      "viewAll": "All categories"
+    },
+    "featured": {
+      "eyebrow": "Selected",
+      "title": "Worth a look",
+      "description": "Hand-picked devices to start with.",
+      "viewAll": "All products"
+    },
+    "newArrivals": {
+      "eyebrow": "Just arrived",
+      "title": "Latest additions",
+      "description": "The newest smart devices in store.",
+      "viewAll": "All new arrivals"
+    },
+    "brands": {
+      "eyebrow": "Brands",
+      "title": "Trusted makers",
+      "description": "Global partners, local warranty.",
+      "viewAll": "All brands"
+    },
+    "offers": {
+      "eyebrow": "Offers",
+      "title": "Lower prices",
+      "viewAll": "All offers"
+    },
+    "partners": {
+      "label": "Our partners"
+    },
+    "contactStrip": {
+      "title": "Need help?",
+      "text": "We will help you choose.",
+      "cta": "Talk on WhatsApp"
+    },
+    "installations": {
+      "eyebrow": "Installation",
+      "title": "We set up the whole home",
+      "description": "A specialist team prepares wiring and network, installs the devices and tunes the scenes, from survey to handover.",
+      "cta": "Book installation",
+      "project1": "Apartment, New Cairo",
+      "project2": "Villa, Sheikh Zayed",
+      "project3": "Office, Maadi"
+    },
+    "experience": {
+      "eyebrow": "Interactive 3D demo",
+      "title": "Step inside a smart home — right in your browser",
+      "description": "Place switches and sensors in a 3D house, run a live test, and watch the lighting and your phone react instantly.",
+      "cta": "Open the 3D demo",
+      "hint": "Drag · tap · test",
+      "features": {
+        "house": "5-room house",
+        "interactive": "Live control",
+        "phone": "Synced phone"
+      },
+      "preview": {
+        "lights": "3 of 5 lights on",
+        "badge": "Drag · Tap · Test",
+        "living": "Living",
+        "kitchen": "Kitchen",
+        "bedroom": "Bedroom"
+      }
+    }
+  },
+  "shop": {
+    "eyebrow": "The collection",
+    "title": "Shop",
+    "description": "Selected devices for a smarter home.",
+    "results": "{count, plural, =0 {No products} one {One product} other {# products}}",
+    "filters": "Filters",
+    "filterCount": "{count, plural, =0 {No filters} one {One filter} other {# filters}}",
+    "clearAll": "Clear all",
+    "showResults": "Show results",
+    "category": "Category",
+    "brand": "Brand",
+    "protocol": "Protocols",
+    "color": "Colour",
+    "priceRange": "Price",
+    "minPrice": "Min",
+    "maxPrice": "Max",
+    "applyPrice": "Apply",
+    "availability": "Availability",
+    "inStock": "In stock only",
+    "onSale": "On sale",
+    "sort": "Sort",
+    "sortFeatured": "Featured first",
+    "sortNewest": "Newest",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "sortName": "Name",
+    "activeFilters": "Filters",
+    "emptyTitle": "No matching products",
+    "emptyDescription": "Try different filters or clear them.",
+    "clearFilters": "Clear filters",
+    "setupTitle": "The catalogue is ready",
+    "setupDescription": "Connect Firebase and run the seed.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageInfo": "Page {page} of {pages}",
+    "demoNotice": "Preview with demo data. Connect Firebase to show your products.",
+    "featuresGroup": "Features & integrations",
+    "installation": "Installations",
+    "installationCta": "Visit installations",
+    "installationHint": "Professional installation for every device and network."
+  },
+  "product": {
+    "from": "From",
+    "save": "Save {amount}",
+    "off": "{percent}% off",
+    "inStock": "In stock",
+    "lowStock": "Only {count} left",
+    "outOfStock": "Sold out",
+    "selectColor": "Colour",
+    "quantity": "Quantity",
+    "add": "Add",
+    "addToCart": "Add",
+    "added": "Added",
+    "viewCart": "View cart",
+    "askOnWhatsapp": "Order now",
+    "description": "Description",
+    "specs": "Specifications",
+    "whatsInBox": "In the box",
+    "warranty": "Warranty",
+    "related": "You may also like",
+    "sku": "Code",
+    "brand": "Brand",
+    "category": "Category",
+    "consult": "Not sure it fits? Ask us.",
+    "installSupport": "Installation available",
+    "deliveryAcross": "Delivery across Egypt",
+    "backToShop": "Back to shop",
+    "gallery": "Product gallery",
+    "new": "New",
+    "quickView": "Quick view",
+    "quickViewHint": "Tap for a quick look",
+    "openQuickView": "Open quick view",
+    "viewFull": "View full details",
+    "quickViewClose": "Close quick view",
+    "configure": "Choose your options",
+    "optional": "Optional",
+    "highlights": "Highlights",
+    "applications": "Best for",
+    "howItWorks": "How it works",
+    "installationTips": "Installation tips",
+    "faqs": "FAQ",
+    "features": "More details",
+    "selectedOptions": "Selected options",
+    "installationCta": "Book installation",
+    "installationNote": "Professional installation available across Egypt."
+  },
+  "brands": {
+    "eyebrow": "Our partners",
+    "title": "Brands",
+    "description": "Global brands, with warranty.",
+    "count": "{count, plural, =0 {No products} one {One product} other {# products}}",
+    "shopBrand": "Shop this brand",
+    "emptyTitle": "No brands yet",
+    "emptyDescription": "Add brands from the dashboard."
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "emptyDescription": "Start with one device.",
+    "emptyCta": "Browse shop",
+    "subtotal": "Subtotal",
+    "items": "{count, plural, =0 {No items} one {One item} other {# items}}",
+    "close": "Close cart",
+    "checkout": "Checkout",
+    "viewCart": "View cart",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "checkoutTitle": "Checkout",
+    "customerTitle": "Customer details",
+    "installation": "Installation",
+    "withInstallation": "With professional installation",
+    "withoutInstallation": "Without installation",
+    "installationFee": "Installation ({percent}%)",
+    "total": "Total",
+    "productsTotal": "Products total",
+    "name": "Name",
+    "phone": "Mobile",
+    "address": "Address",
+    "notes": "Notes",
+    "sendOrder": "Send order on WhatsApp",
+    "orderNote": "WhatsApp will open with the full invoice.",
+    "validationName": "Please enter your name.",
+    "validationPhone": "Please enter a valid Egyptian mobile number.",
+    "validationCart": "Your cart is empty.",
+    "namePlaceholder": "Your name",
+    "phonePlaceholder": "01xxxxxxxxx",
+    "addressPlaceholder": "Governorate and area",
+    "notesPlaceholder": "Anything else we should know",
+    "invoiceTitle": "Order invoice — Smarty",
+    "invoiceProducts": "Products",
+    "invoiceCustomer": "Customer details",
+    "invoiceInstallationYes": "With installation",
+    "invoiceInstallationNo": "Without installation",
+    "continueShopping": "Continue shopping"
+  },
+  "protocol": {
+    "eyebrow": "Smart home guide",
+    "title": "Wi-Fi vs Zigbee",
+    "description": "Two ways to run your smart home. Here is what actually changes.",
+    "intro": "Wi-Fi devices connect straight to your router. Zigbee devices talk to a gateway first, then reach your phone through it.",
+    "tableTitle": "The key differences",
+    "tableFeature": "Feature",
+    "rows": {
+      "gateway": {
+        "label": "Gateway",
+        "wifi": "Not needed",
+        "zigbee": "Required"
+      },
+      "routerLoad": {
+        "label": "Router load",
+        "wifi": "Uses your Wi-Fi bandwidth",
+        "zigbee": "Minimal, runs locally"
+      },
+      "battery": {
+        "label": "Battery life",
+        "wifi": "Often days to weeks",
+        "zigbee": "Often months to years"
+      },
+      "mesh": {
+        "label": "Mesh and range",
+        "wifi": "Depends on Wi-Fi coverage",
+        "zigbee": "Devices extend the mesh"
+      },
+      "devices": {
+        "label": "Number of devices",
+        "wifi": "Limited by router capacity",
+        "zigbee": "Designed for many devices"
+      },
+      "stability": {
+        "label": "Stability",
+        "wifi": "Can drop under network load",
+        "zigbee": "Steady local network"
+      },
+      "cost": {
+        "label": "Cost",
+        "wifi": "Lower entry cost",
+        "zigbee": "Gateway adds upfront cost"
+      },
+      "installation": {
+        "label": "Installation",
+        "wifi": "Simple, no hub",
+        "zigbee": "Set up the gateway first"
+      },
+      "offline": {
+        "label": "Without internet",
+        "wifi": "Usually limited",
+        "zigbee": "Local automations keep running"
+      },
+      "assistants": {
+        "label": "Voice assistants",
+        "wifi": "Direct integration",
+        "zigbee": "Through the gateway"
+      },
+      "security": {
+        "label": "Security",
+        "wifi": "Depends on router setup",
+        "zigbee": "Encrypted mesh network"
+      },
+      "bestFor": {
+        "label": "Best for",
+        "wifi": "Cameras, plugs and a few devices",
+        "zigbee": "Sensors, lighting and larger setups"
+      }
+    },
+    "whenWifi": {
+      "title": "Choose Wi-Fi when...",
+      "point1": "You only need a few devices and want a simple setup.",
+      "point2": "You want cameras or high-bandwidth devices.",
+      "point3": "You are happy to use your existing router."
+    },
+    "whenZigbee": {
+      "title": "Choose Zigbee when...",
+      "point1": "You want sensors and lighting with long battery life.",
+      "point2": "You are setting up many devices across a large home.",
+      "point3": "You want automations that keep working without internet."
+    },
+    "faq": {
+      "title": "Common questions",
+      "q1": "Does Zigbee need Wi-Fi?",
+      "a1": "It needs a gateway connected to your router, but the devices themselves use their own local network.",
+      "q2": "Which one costs less to start?",
+      "a2": "Wi-Fi usually costs less because there is no gateway to buy. Zigbee becomes better value as your setup grows.",
+      "q3": "Can either work without internet?",
+      "a3": "Zigbee automations keep running locally through the gateway. Most Wi-Fi devices need cloud access for remote control.",
+      "q4": "Can I mix both at home?",
+      "a4": "Yes. Many homes use Wi-Fi cameras and plugs alongside Zigbee sensors and lighting."
+    },
+    "ctaTitle": "Ready to choose?",
+    "ctaText": "Browse devices by the protocol that fits your home.",
+    "shopWifi": "Shop Wi-Fi devices",
+    "shopZigbee": "Shop Zigbee devices",
+    "askWhatsapp": "Hello Smarty, I need help choosing between Wi-Fi and Zigbee devices.",
+    "selector": {
+      "title": "Not sure which one?",
+      "description": "Three quick questions and we will point you in the right direction.",
+      "q1": "Do you want battery-powered sensors?",
+      "q1Yes": "Yes",
+      "q1No": "No",
+      "q2": "Is it a large home with lots of devices?",
+      "q2Yes": "Yes",
+      "q2No": "No",
+      "q3": "Do you want control to keep working without internet?",
+      "q3Yes": "Yes",
+      "q3No": "No",
+      "resultTitle": "Our suggestion",
+      "resultWifi": "Wi-Fi is a good fit for you.",
+      "resultZigbee": "Zigbee is a good fit for you.",
+      "shop": "See recommended devices",
+      "reset": "Start over"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "code": "404",
+      "title": "Page not found",
+      "description": "The link may have changed or the page was removed.",
+      "cta": "Back to home"
+    },
+    "generic": {
+      "title": "Something went wrong",
+      "description": "Refresh the page or reach us on WhatsApp.",
+      "retry": "Try again"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "placeholder": "The dashboard is being prepared.",
+    "backToStore": "Back to store"
+  },
+  "protocols": {
+    "eyebrow": "Know before you buy",
+    "title": "Protocols",
+    "description": "Each protocol has its nature: Wi-Fi is simplest, Zigbee is battery-friendly, Matter is the most interoperable, and Z-Wave is the most stable for projects. Pick what fits your home.",
+    "cardCta": "Explore details",
+    "howItWorks": "How it works",
+    "hubTitle": "Do I need a hub?",
+    "prosTitle": "Strengths",
+    "consTitle": "Considerations",
+    "bestForTitle": "Best for",
+    "faqTitle": "FAQ",
+    "productsTitle": "Products with this protocol",
+    "noProducts": "No products use this protocol yet.",
+    "shopProtocol": "Shop this protocol",
+    "back": "All protocols",
+    "installationTitle": "Need installation?",
+    "installationText": "The Smarty team installs and tunes the devices and network, then hands you a ready home.",
+    "installationCta": "Request installation",
+    "viewAll": "All protocols"
+  },
+  "installations": {
+    "eyebrow": "End-to-end service",
+    "title": "Professional installation",
+    "description": "The Smarty team prepares the wiring and network, installs the devices, and tunes scenes and automation so your home is ready to use.",
+    "projectsTitle": "Our projects",
+    "projectsDescription": "A look at our work across apartments, villas and offices.",
+    "processTitle": "How we work",
+    "step1Title": "Survey & plan",
+    "step1Text": "We review the space and wiring, then choose the right devices and protocol.",
+    "step2Title": "Install & tune",
+    "step2Text": "We install the devices and set up the network, scenes and automation.",
+    "step3Title": "Handover & support",
+    "step3Text": "We explain how to use everything and hand over warranty and support.",
+    "formTitle": "Your project",
+    "formDescription": "Share the details and we will reply on WhatsApp with a quote and a full plan.",
+    "propertyType": "Property type",
+    "apartment": "Apartment",
+    "villa": "Villa",
+    "floors": "Floors",
+    "rooms": "Rooms",
+    "switches": "Switches",
+    "cameras": "Cameras",
+    "sensors": "Sensors",
+    "displays": "Displays",
+    "name": "Name",
+    "phone": "Mobile",
+    "address": "Address",
+    "notes": "Notes",
+    "submit": "Send details on WhatsApp",
+    "whatsappNote": "WhatsApp will open with all the details in one message.",
+    "validationName": "Please enter your name.",
+    "validationPhone": "Please enter a valid Egyptian mobile number.",
+    "namePlaceholder": "Your name",
+    "phonePlaceholder": "01xxxxxxxxx",
+    "addressPlaceholder": "Governorate and area",
+    "notesPlaceholder": "Anything else we should know",
+    "switchConfig": "Switch configuration",
+    "switchConfigHint": "Pick your preference and we will fine-tune the rest with you.",
+    "switchProtocol": "Switch protocol",
+    "switchMounting": "Switch style",
+    "switchGangs": "Gangs",
+    "protocolWifi": "Wi-Fi",
+    "protocolZigbee": "Zigbee",
+    "mountingFlat": "Flat",
+    "mountingConcealed": "Concealed",
+    "gangsOption": "{count}-gang"
+  },
+  "contactPage": {
+    "eyebrow": "Get in touch",
+    "title": "Talk to us",
+    "description": "A product question, an installation request, or order follow-up? Message us on WhatsApp and we will reply quickly.",
+    "whatsapp": "WhatsApp",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Hours",
+    "formTitle": "Send a message",
+    "formDescription": "Share your details and message, and a ready WhatsApp chat will open.",
+    "name": "Name",
+    "phoneLabel": "Mobile",
+    "message": "Message",
+    "namePlaceholder": "Your name",
+    "phonePlaceholder": "01xxxxxxxxx",
+    "messagePlaceholder": "I'd like to know more about...",
+    "submit": "Send on WhatsApp",
+    "validationName": "Please enter your name.",
+    "validationPhone": "Please enter a valid Egyptian mobile number.",
+    "validationMessage": "Please write your message."
+  },
+  "experience": {
+    "eyebrow": "Interactive demo",
+    "title": "Try a smart home before you buy",
+    "description": "Place any smart devices in a stylized 3D house, test each device on its own or run the full scenario, and watch the house and your phone react in real time — all in your browser.",
+    "note": "Interactive simulation for demonstration only — not connected to real devices.",
+    "webgl": {
+      "title": "3D preview isn't available in this browser",
+      "description": "Your browser could not create a WebGL 2.0 context, so the interactive 3D house can't render. The rest of the page and the phone demo still work.",
+      "hint": "Enable graphics acceleration in your browser settings (Chrome: Settings → System → Use graphics acceleration when available), update your graphics driver, or try another browser such as Firefox.",
+      "retry": "Try again"
+    },
+    "controls": {
+      "day": "Day",
+      "night": "Night",
+      "test": "Run scenario",
+      "stop": "Stop",
+      "reset": "Reset demo",
+      "testDevice": "Test a device"
+    },
+    "library": {
+      "title": "Device library",
+      "description": "Pick a device, press + to place it in the selected room, or ▶ to test it right away.",
+      "cancel": "Cancel",
+      "add": "Place device in room",
+      "test": "Test device",
+      "hint": "Each device can be placed once per room. Remove it from the room panel or the phone app.",
+      "deviceCount": "{count, plural, one {# device} other {# devices}}",
+      "categories": {
+        "all": "All",
+        "control": "Control",
+        "sensors": "Sensors",
+        "security": "Security",
+        "comfort": "Comfort",
+        "experience": "Experience"
+      },
+      "alreadyPlaced": "Already placed in this room"
+    },
+    "devices": {
+      "switch": {
+        "name": "Smart switch",
+        "description": "Turns the room light on or off with a tap or from the phone."
+      },
+      "dimmer": {
+        "name": "Dimmer switch",
+        "description": "Adjusts brightness instead of just on and off."
+      },
+      "plug": {
+        "name": "Smart plug",
+        "description": "Turns any connected appliance on or off from the phone."
+      },
+      "motionSensor": {
+        "name": "Motion sensor",
+        "description": "Turns the light on automatically when it detects movement."
+      },
+      "lightSensor": {
+        "name": "Light sensor",
+        "description": "Reads the light level and turns the light on when needed."
+      },
+      "doorSensor": {
+        "name": "Door sensor",
+        "description": "Knows when a door opens or closes and reports it."
+      },
+      "gasSensor": {
+        "name": "Gas sensor",
+        "description": "Raises an instant alarm when it detects a gas leak."
+      },
+      "smokeSensor": {
+        "name": "Smoke sensor",
+        "description": "Warns you about smoke or fire in the room."
+      },
+      "waterLeakSensor": {
+        "name": "Water leak sensor",
+        "description": "Warns you about water leaks in the bathroom or kitchen."
+      },
+      "temperatureSensor": {
+        "name": "Temperature sensor",
+        "description": "Shows the room temperature on the phone."
+      },
+      "smartLock": {
+        "name": "Smart lock",
+        "description": "Locks and unlocks the front door from the phone."
+      },
+      "camera": {
+        "name": "Security camera",
+        "description": "Gives you a live view of the room from the phone."
+      },
+      "doorbell": {
+        "name": "Video doorbell",
+        "description": "Rings your phone and shows the front-door camera."
+      },
+      "siren": {
+        "name": "Alarm siren",
+        "description": "Triggers a strong visual alarm in emergencies."
+      },
+      "curtain": {
+        "name": "Smart curtains",
+        "description": "Opens and closes the curtains from the phone."
+      },
+      "ac": {
+        "name": "Smart AC",
+        "description": "Turns the AC on and sets its temperature from the phone."
+      },
+      "arView": {
+        "name": "AR view",
+        "description": "Point your phone at the room to see each device's status floating in place."
+      }
+    },
+    "rooms": {
+      "living": "Living room",
+      "kitchen": "Kitchen",
+      "bedroom1": "Bedroom 1",
+      "bedroom2": "Bedroom 2",
+      "bathroom": "Bathroom"
+    },
+    "scene": {
+      "live": "Live simulation",
+      "hint": "Click a room to toggle its light · drag to orbit the house",
+      "placementHint": "Tap a room to place the {device}",
+      "devicesPlaced": "{count, plural, one {# device placed} other {# devices placed}}",
+      "deviceCount": "{count, plural, one {# device} other {# devices}}"
+    },
+    "status": {
+      "idle": "Add devices, then run the scenario or test any device",
+      "placing": "Placement mode: {device}",
+      "empty": "Place at least one device first",
+      "complete": "Scenario complete — all rooms lit",
+      "testing": "Test running… watch the house and the phone"
+    },
+    "roomPanel": {
+      "lightOn": "The light is on in this room.",
+      "lightOff": "The light is off in this room.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "noDevices": "No devices in this room yet. Pick one from the library and press +.",
+      "remove": "Remove {device}",
+      "test": "Test device",
+      "status": {
+        "on": "On",
+        "off": "Off",
+        "locked": "Locked",
+        "unlocked": "Unlocked",
+        "open": "Open",
+        "closed": "Closed",
+        "acOn": "On — {value}°C",
+        "recording": "Recording",
+        "idle": "Idle",
+        "alarm": "Alarm active",
+        "clear": "Clear",
+        "temp": "{value}°C",
+        "ready": "Ready to test"
+      }
+    },
+    "phone": {
+      "appName": "SMARTY HOME",
+      "greeting": "Good evening",
+      "statusLabel": "Home status",
+      "lightsOn": "{count} of {total} lights on",
+      "allOff": "All off",
+      "allOn": "All on",
+      "devices": "{count, plural, one {# device} other {# devices}}",
+      "noDevices": "No devices",
+      "activity": "Activity",
+      "live": "LIVE",
+      "noActivity": "Events will appear here when you test a device.",
+      "noDevicesPlaced": "No devices placed yet. Add one from the library.",
+      "caption": "Your phone stays in sync with the 3D house.",
+      "tabHome": "Home",
+      "tabDevices": "Devices",
+      "tabAlerts": "Alerts",
+      "alarm": "Alarm",
+      "silence": "Silence",
+      "back": "Back",
+      "test": "Test",
+      "remove": "Remove",
+      "view": "View",
+      "ring": "Ring",
+      "record": "Record",
+      "stop": "Stop",
+      "lock": "Lock",
+      "unlock": "Unlock",
+      "close": "Close",
+      "open": "Open",
+      "off": "Off",
+      "on": "On",
+      "tempDown": "Decrease temperature",
+      "tempUp": "Increase temperature",
+      "camera": {
+        "title": "Camera",
+        "live": "Live",
+        "simulated": "Simulated feed",
+        "note": "Simulated feed for demonstration only — no audio."
+      },
+      "ar": {
+        "title": "AR view",
+        "scanning": "Scanning",
+        "empty": "No devices in this room to display.",
+        "hint": "Point your phone at the room — each device appears in place with its status. (Demo simulation only)"
+      }
+    },
+    "notifications": {
+      "motion": "{room}: motion detected — light on",
+      "motionClear": "{room}: motion cleared — light off",
+      "light": "{room}: low light — light on",
+      "switchOn": "{room}: light turned on",
+      "switchOff": "{room}: light turned off",
+      "dimmer": "{room}: brightness adjusted",
+      "plugOn": "{room}: smart plug on",
+      "plugOff": "{room}: smart plug off",
+      "night": "Night mode activated — all lights off",
+      "allOn": "All lights turned on",
+      "allOff": "All lights turned off",
+      "complete": "Scenario complete — all rooms lit",
+      "gas": "{room}: gas leak alarm!",
+      "smoke": "{room}: smoke alarm!",
+      "leak": "{room}: water leak alarm!",
+      "doorOpen": "{room}: door opened",
+      "doorClosed": "{room}: door closed",
+      "locked": "Front door locked from the phone",
+      "unlocked": "Front door unlocked from the phone",
+      "camera": "{room}: camera is streaming live",
+      "cameraOff": "{room}: camera stream stopped",
+      "doorbell": "{room}: someone rang the doorbell",
+      "siren": "{room}: alarm siren activated",
+      "curtainOpen": "{room}: curtains opened",
+      "curtainClose": "{room}: curtains closed",
+      "acOn": "{room}: AC turned on",
+      "acOff": "{room}: AC turned off",
+      "temperature": "{room}: temperature is {value}°C",
+      "arView": "{room}: AR view active — point your phone at the room"
+    },
+    "aside": {
+      "title": "What you are seeing",
+      "description": "A stylized 3D house rendered entirely in your browser. Every switch press and sensor trigger updates the scene and the phone at the same moment — with no sound.",
+      "note": "This is an interactive simulation for demonstration only, not a real device controller."
+    },
+    "how": {
+      "title": "How the demo works",
+      "step1Title": "Place devices",
+      "step1Text": "Pick any device from the library — a switch, gas sensor, camera, smart lock or even AR view — and press + to place it in a room.",
+      "step2Title": "Test or run the scenario",
+      "step2Text": "Press ▶ to test a single device, or Run scenario to try the whole house. Watch doors, curtains and alarms react in front of you.",
+      "step3Title": "Follow the phone",
+      "step3Text": "The phone app mirrors the same state, locks the door, adjusts the AC, and shows alarms and the house camera — all visual, no sound."
+    },
+    "cta": {
+      "title": "Want this in your home?",
+      "description": "Start with real smart devices, and the Smarty team will install and configure them for you.",
+      "shop": "Browse smart devices",
+      "install": "Book an installation"
+    }
+  }
+}

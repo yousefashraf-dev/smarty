@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Smart switches offer">
+  <defs>
+    <linearGradient id="p2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2eefb"/>
+      <stop offset=".55" stop-color="#f8fbfe"/>
+      <stop offset="1" stop-color="#d3e4f7"/>
+    </linearGradient>
+    <linearGradient id="p2glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0071e3"/>
+      <stop offset="1" stop-color="#0b4a7d"/>
+    </linearGradient>
+    <radialGradient id="p2glow" cx="62%" cy="40%" r="52%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#p2bg)"/>
+  <circle cx="500" cy="240" r="300" fill="url(#p2glow)"/>
+  <circle cx="500" cy="300" r="230" fill="none" stroke="#0b3b63" stroke-opacity=".09" stroke-width="2"/>
+  <circle cx="500" cy="300" r="160" fill="none" stroke="#0b3b63" stroke-opacity=".13" stroke-width="2"/>
+  <g transform="translate(250 90)">
+    <rect x="0" y="0" width="300" height="420" rx="54" fill="#061f33" opacity=".22"/>
+    <rect x="14" y="10" width="272" height="400" rx="46" fill="url(#p2glass)"/>
+    <rect x="38" y="42" width="224" height="140" rx="30" fill="#e3f0fd" opacity=".16"/>
+    <g fill="#e3f0fd" opacity=".85">
+      <rect x="66" y="70" width="168" height="12" rx="6"/>
+      <rect x="66" y="96" width="120" height="10" rx="5" opacity=".55"/>
+      <rect x="66" y="122" width="84" height="10" rx="5" opacity=".35"/>
+    </g>
+    <g fill="#ffffff" opacity=".14">
+      <rect x="38" y="212" width="96" height="96" rx="24"/>
+      <rect x="166" y="212" width="96" height="96" rx="24"/>
+      <rect x="38" y="330" width="96" height="54" rx="20"/>
+      <rect x="166" y="330" width="96" height="54" rx="20"/>
+    </g>
+    <g fill="#a8cbf7">
+      <circle cx="86" cy="260" r="20"/>
+      <circle cx="214" cy="260" r="20"/>
+    </g>
+    <path d="M78 260l6 6 12-14" fill="none" stroke="#0b3b63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M206 260l6 6 12-14" fill="none" stroke="#0b3b63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="60" y="348" width="52" height="12" rx="6" fill="#a8cbf7" opacity=".7"/>
+    <rect x="188" y="348" width="52" height="12" rx="6" fill="#a8cbf7" opacity=".4"/>
+  </g>
+  <g transform="translate(80 120)">
+    <circle cx="90" cy="90" r="90" fill="#ffffff" opacity=".65"/>
+    <path d="M90 40v100M40 90h100" stroke="#0071e3" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+    <circle cx="90" cy="90" r="24" fill="#0071e3" opacity=".25"/>
+  </g>
+  <g transform="translate(560 430)">
+    <rect x="0" y="0" width="180" height="90" rx="24" fill="#ffffff" opacity=".7"/>
+    <rect x="28" y="28" width="124" height="12" rx="6" fill="#0b3b63" opacity=".3"/>
+    <rect x="28" y="52" width="80" height="10" rx="5" fill="#0b3b63" opacity=".16"/>
+  </g>
+</svg>
