@@ -31,9 +31,9 @@ const itemVariants: Variants = {
 };
 
 const floatingChips = [
-  { label: "Zigbee", className: "start-[-6%] top-[16%]", Icon: Wifi },
-  { label: "Matter", className: "end-[-4%] top-[38%]", Icon: Sparkles },
-  { label: "Wi-Fi", className: "start-[4%] bottom-[12%]", Icon: Wifi },
+  { label: "Zigbee", className: "top-[16%]", Icon: Wifi },
+  { label: "Matter", className: "top-[38%]", Icon: Sparkles },
+  { label: "Wi-Fi", className: "bottom-[12%]", Icon: Wifi },
 ];
 
 export function Hero() {
@@ -49,7 +49,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden pb-16 pt-10 sm:pt-14 lg:pb-24 lg:pt-20">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-8">
           <motion.div
             variants={containerVariants}
             initial={reducedMotion ? "visible" : "hidden"}

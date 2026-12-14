@@ -79,8 +79,9 @@ export function HeroBannerSlider({ banners }: { banners: Banner[] }) {
         touchX.current = event.touches[0]?.clientX ?? null;
       }}
       onTouchEnd={onTouchEnd}
+      style={{ overflowX: 'hidden' }}
     >
-      <div className="relative sm:aspect-[16/7] sm:min-h-[320px] sm:max-h-[640px]">
+      <div className="relative sm:aspect-[16/7] sm:min-h-[320px] sm:max-h-[640px]" style={{ width: '100%' }}>
         <div className="relative aspect-[16/11] w-full bg-brand-50 sm:absolute sm:inset-0 sm:aspect-auto">
           <AnimatePresence mode="wait">
             <motion.div
