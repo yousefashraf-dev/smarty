@@ -724,6 +724,32 @@ export const brands: BrandSeed[] = [
     order: 16,
     active: true,
   },
+  {
+    id: "brand-alyssa",
+    slug: "alyssa",
+    name: { ar: "يسكا", en: "Allysa" },
+    description: {
+      ar: "علامة تجارية لأنظمة المنزل الذكي.",
+      en: "A smart-home systems brand.",
+    },
+    logoUrl: "/images/seed/brand-alyssa.svg",
+    website: "https://example.com",
+    order: 17,
+    active: true,
+  },
+  {
+    id: "brand-yasmin",
+    slug: "yasmin",
+    name: { ar: "ياسمينا", en: "Yasmin" },
+    description: {
+      ar: "علامة تجارية للديكور والإكسسوارات.",
+      en: "A decoration and accessories brand.",
+    },
+    logoUrl: "/images/seed/brand-yasmin.svg",
+    website: "https://example.com",
+    order: 18,
+    active: true,
+  },
 ];
 
 export const tags: TagSeed[] = [
