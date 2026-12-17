@@ -59,7 +59,11 @@ async function readFileTaxonomy(): Promise<Taxonomy> {
       brands: demo.brands,
       tags: demo.tags,
     };
-    await writeFileTaxonomy(seeded);
+    try {
+      await writeFileTaxonomy(seeded);
+    } catch {
+      // Read-only filesystem (e.g. serverless): serve the seeded taxonomy from memory.
+    }
     return seeded;
   }
 }

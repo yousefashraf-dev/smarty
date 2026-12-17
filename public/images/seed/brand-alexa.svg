@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Alexa">
+  <rect width="400" height="200" rx="28" fill="#FFFFFF"/>
+  <g transform="translate(76 100)">
+    <circle cx="0" cy="0" r="44" fill="#1098F7"/>
+    <path d="M-22 8c0-14 10-24 22-24s22 10 22 24" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-9 15c4 5 9 7 14 7s10-2 14-7" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="4" r="5" fill="#FFFFFF"/>
+    <path d="M-27 27c8 10 16 14 27 14s19-4 27-14" fill="none" stroke="#1098F7" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="138" y="114" font-family="Manrope, Inter, Arial, sans-serif" font-size="54" font-weight="700" fill="#0B1F3A" letter-spacing="-1">alexa</text>
+</svg>

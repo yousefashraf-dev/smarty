@@ -148,6 +148,14 @@
         "kitchen": "Kitchen",
         "bedroom": "Bedroom"
       }
+    },
+    "collection": {
+      "eyebrow": "Featured collections",
+      "title": "Alexa & Yasmin",
+      "description": "Smart speakers and displays with Alexa and Arabic AI voice assistants, available to order online.",
+      "viewAll": "Browse brands",
+      "viewBrand": "Shop products",
+      "badge": "For sale"
     }
   },
   "shop": {
@@ -243,7 +251,10 @@
     "count": "{count, plural, =0 {No products} one {One product} other {# products}}",
     "shopBrand": "Shop this brand",
     "emptyTitle": "No brands yet",
-    "emptyDescription": "Add brands from the dashboard."
+    "emptyDescription": "Add brands from the dashboard.",
+    "brandEmptyTitle": "{brand} products will appear here",
+    "brandEmptyDescription": "No products have been added to this brand yet. Browse the rest of the shop or contact us.",
+    "allProducts": "All products"
   },
   "cart": {
     "title": "Cart",
@@ -269,21 +280,34 @@
     "phone": "Mobile",
     "address": "Address",
     "notes": "Notes",
-    "sendOrder": "Send order on WhatsApp",
-    "orderNote": "WhatsApp will open with the full invoice.",
+    "sendOrder": "Confirm order",
+    "orderNote": "We'll save your order and open WhatsApp so you can confirm it with our team.",
     "validationName": "Please enter your name.",
     "validationPhone": "Please enter a valid Egyptian mobile number.",
     "validationCart": "Your cart is empty.",
     "namePlaceholder": "Your name",
     "phonePlaceholder": "01xxxxxxxxx",
-    "addressPlaceholder": "Governorate and area",
+    "addressPlaceholder": "Street, building number, floor",
     "notesPlaceholder": "Anything else we should know",
     "invoiceTitle": "Order invoice — Smarty",
     "invoiceProducts": "Products",
     "invoiceCustomer": "Customer details",
     "invoiceInstallationYes": "With installation",
     "invoiceInstallationNo": "Without installation",
-    "continueShopping": "Continue shopping"
+    "continueShopping": "Continue shopping",
+    "governorate": "Governorate",
+    "governoratePlaceholder": "Choose governorate",
+    "city": "City / area",
+    "cityPlaceholder": "e.g. Nasr City",
+    "validationGovernorate": "Please choose your governorate.",
+    "validationCity": "Please enter your city or area.",
+    "validationAddress": "Please enter your full address.",
+    "orderFailed": "Could not save the order, please try again.",
+    "sending": "Saving order...",
+    "orderSaved": "Your order has been saved",
+    "orderSavedDesc": "Open WhatsApp and send the confirmation message so our team can follow up on payment and delivery.",
+    "orderNumber": "Order number",
+    "confirmOnWhatsapp": "Confirm on WhatsApp"
   },
   "protocol": {
     "eyebrow": "Smart home guide",

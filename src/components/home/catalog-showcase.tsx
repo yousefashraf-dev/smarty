@@ -188,7 +188,7 @@ export async function CatalogShowcase({
                 return (
                   <Link
                     key={brand.id}
-                    href={`/shop?brand=${brand.slug}`}
+                    href={`/brands/${brand.slug}`}
                     className="group flex items-center gap-3 rounded-2xl border border-border/70 bg-white/60 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white/80 hover:shadow-soft"
                   >
                     <span className="relative grid h-10 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-surface">

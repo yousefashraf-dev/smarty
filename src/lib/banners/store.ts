@@ -49,7 +49,11 @@ async function readFileBanners(): Promise<Banner[]> {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     const seeded = demoBanners();
-    await writeFileBanners(seeded);
+    try {
+      await writeFileBanners(seeded);
+    } catch {
+      // Read-only filesystem (e.g. serverless): serve the seeded banners from memory.
+    }
     return seeded;
   }
 }

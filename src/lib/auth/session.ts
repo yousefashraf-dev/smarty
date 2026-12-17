@@ -20,7 +20,18 @@ export function sessionMaxAgeSeconds(): number {
   return serverEnv.dashboardSessionHours * 60 * 60;
 }
 
+const MIN_SESSION_SECRET_LENGTH = 32;
+
+export function assertSessionSecretStrength(secret: string): void {
+  if (secret.length < MIN_SESSION_SECRET_LENGTH) {
+    throw new Error(
+      `[smarty] DASHBOARD_SESSION_SECRET is too weak (min ${MIN_SESSION_SECRET_LENGTH} characters).`,
+    );
+  }
+}
+
 export function createAdminSessionCookieValue(now = Date.now()): string {
+  assertSessionSecretStrength(serverEnv.dashboardSessionSecret);
   const exp = Math.floor(now / 1000) + sessionMaxAgeSeconds();
   const payload = Buffer.from(
     JSON.stringify({ v: SESSION_VERSION, exp }),
@@ -31,10 +42,13 @@ export function createAdminSessionCookieValue(now = Date.now()): string {
 
 export function verifyAdminSessionToken(token: string): AdminSession | null {
   try {
+    const secret = serverEnv.dashboardSessionSecret;
+    if (secret.length < MIN_SESSION_SECRET_LENGTH) return null;
+
     const [payload, signature] = token.split(".");
     if (!payload || !signature) return null;
 
-    const expected = signPayload(payload, serverEnv.dashboardSessionSecret);
+    const expected = signPayload(payload, secret);
     const providedBuffer = Buffer.from(signature);
     const expectedBuffer = Buffer.from(expected);
     if (

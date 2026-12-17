@@ -46,7 +46,7 @@ export async function generateMetadata({
       languages: {
         ar: "/ar/shop",
         en: "/en/shop",
-        "x-default": "/ar/shop",
+        "x-default": "/en/shop",
       },
     },
     openGraph: {

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { verifyAdminSession } from "@/lib/auth/session";
+import { isSameOrigin, safeErrorMessage } from "@/lib/auth/security";
 import {
   applyImport,
   previewImport,
@@ -31,6 +32,12 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: "Unauthorized" },
       { status: 401 },
+    );
+  }
+  if (!isSameOrigin(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Forbidden" },
+      { status: 403 },
     );
   }
 
@@ -80,8 +87,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, ...result });
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Could not read the file";
-    return NextResponse.json({ ok: false, error: message }, { status: 400 });
+    return NextResponse.json(
+      {
+        ok: false,
+        error: safeErrorMessage(error, "Could not read the file"),
+      },
+      { status: 400 },
+    );
   }
 }

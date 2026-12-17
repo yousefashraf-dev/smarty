@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LayoutDashboard } from "lucide-react";
 import { fontVariables } from "@/lib/fonts";
 import { Logo } from "@/components/brand/logo";
 import { verifyAdminSession } from "@/lib/auth/session";
 import { LogoutButton } from "./logout-button";
+import { OrdersBell } from "./orders-bell";
 import "@/app/globals.css";
 
 export const metadata: Metadata = {
@@ -26,11 +28,16 @@ export default async function DashboardLayout({
             <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
               <div className="flex items-center gap-3">
                 <Logo showArabic />
-                <span className="hidden rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800 sm:inline">
-                  لوحة التحكم
+                <span
+                  className="hidden size-9 place-items-center rounded-full bg-brand-50 text-brand-700 sm:grid"
+                  title="لوحة التحكم"
+                  aria-label="لوحة التحكم"
+                >
+                  <LayoutDashboard className="size-4" />
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
+                {session && <OrdersBell />}
                 {session && <LogoutButton />}
                 <Link
                   href="/ar"

@@ -277,12 +277,21 @@ export interface CustomerInfo {
   notes: string;
 }
 
+export interface OrderItemOption {
+  groupKey: string;
+  groupLabel: LocalizedText;
+  valueId: string;
+  valueLabel: LocalizedText;
+}
+
 export interface OrderItem {
   productId: string;
   variantId: string | null;
+  slug: string;
   name: LocalizedText;
   brandName: LocalizedText;
   color: { name: LocalizedText; hex: string } | null;
+  options: OrderItemOption[];
   sku: string;
   image: string;
   unitPrice: number;
@@ -299,6 +308,8 @@ export interface Order {
   items: OrderItem[];
   subtotal: number;
   discountTotal: number;
+  withInstallation: boolean;
+  installationFee: number;
   deliveryFee: number;
   deliveryFeeNote: LocalizedText | null;
   grandTotal: number;

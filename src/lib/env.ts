@@ -65,7 +65,9 @@ export const serverEnv = {
   get dashboardSessionHours(): number {
     const raw = process.env.DASHBOARD_SESSION_HOURS;
     const hours = raw ? Number.parseInt(raw, 10) : Number.NaN;
-    return Number.isFinite(hours) && hours > 0 ? hours : 168;
+    // Default to a short-lived session (24h) unless explicitly overridden.
+    if (!Number.isFinite(hours) || hours <= 0) return 24;
+    return Math.min(hours, 24 * 30);
   },
 } as const;
 

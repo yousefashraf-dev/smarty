@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ClipboardList,
   FolderTree,
   ImageIcon,
   Package,
@@ -11,6 +12,12 @@ import { requireAdminSession } from "@/lib/auth/session";
 export default async function DashboardPage() {
   await requireAdminSession();
   const cards = [
+    {
+      href: "/dashboard/orders",
+      title: "الطلبات",
+      desc: "راجع طلبات العملاء وبياناتهم، أكّد الطلب والدفع والشحن، أو احذف الطلب.",
+      Icon: ClipboardList,
+    },
     {
       href: "/dashboard/products",
       title: "المنتجات",

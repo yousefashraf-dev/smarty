@@ -50,7 +50,11 @@ async function readFileProducts(): Promise<Product[]> {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     const seeded = buildDemoCatalog().products;
-    await writeFileProducts(seeded);
+    try {
+      await writeFileProducts(seeded);
+    } catch {
+      // Read-only filesystem (e.g. serverless): serve the seeded catalogue from memory.
+    }
     return seeded;
   }
 }

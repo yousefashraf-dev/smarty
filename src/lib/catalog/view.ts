@@ -118,8 +118,13 @@ export function toProductCardData(
     }));
 
   let quickAdd: ProductCardQuickAdd | null = null;
+  const hasSelectableOptions = (product.optionGroups ?? []).some((group) =>
+    group.values.some((value) => value.active),
+  );
 
-  if (!product.hasVariants) {
+  if (hasSelectableOptions) {
+    quickAdd = null;
+  } else if (!product.hasVariants) {
     quickAdd = {
       variantId: null,
       sku: product.baseSku,
@@ -199,7 +204,7 @@ export function toProductDetailData(
           unitPrice: price.finalPrice,
           originalUnitPrice: price.originalPrice,
           discountPercent: price.discountPercent,
-          inStock: price.inStock,
+          inStock: product.trackInventory ? price.inStock : true,
         };
       }),
     specs: [...product.specs].sort((a, b) => a.order - b.order),

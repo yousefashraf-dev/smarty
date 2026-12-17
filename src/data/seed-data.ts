@@ -221,7 +221,8 @@ interface ProductInput {
   discount?: Discount;
   stock?: number;
   lowStockThreshold?: number;
-  imageFamily: ProductImageFamily;
+  imageFamily?: ProductImageFamily;
+  imageUrls?: string[];
   specs: ProductSpec[];
   optionGroups?: ProductOptionGroup[];
   highlights?: ProductHighlight[];
@@ -386,9 +387,20 @@ function defaultFaqs(): ProductFaq[] {
 }
 
 function product(input: ProductInput): ProductSeed {
-  const base = baseImages(input.name, input.imageFamily);
+  const base: ProductImage[] = input.imageUrls?.length
+    ? input.imageUrls.map((url, index) => ({
+        id: `img-${input.id}-${index + 1}`,
+        url,
+        alt: input.name,
+        order: index,
+        isPrimary: index === 0,
+        variantId: null,
+        width: 1200,
+        height: 1200,
+      }))
+    : baseImages(input.name, input.imageFamily ?? "hub");
   const variantData = input.colors
-    ? variantsFor(input.name, input.baseSku, input.colors, input.imageFamily)
+    ? variantsFor(input.name, input.baseSku, input.colors, input.imageFamily ?? "hub")
     : { variants: [], images: [] };
 
   return {
@@ -435,7 +447,7 @@ function product(input: ProductInput): ProductSeed {
     currency: "EGP",
     stock: input.colors ? 0 : (input.stock ?? 10),
     lowStockThreshold: input.lowStockThreshold ?? 5,
-    trackInventory: true,
+    trackInventory: false,
     active: true,
     featured: input.featured ?? false,
     newArrival: input.newArrival ?? false,
@@ -511,6 +523,20 @@ export const categories: CategorySeed[] = [
     icon: "Network",
     parentId: null,
     order: 5,
+    active: true,
+  },
+  {
+    id: "cat-smart-speakers",
+    slug: "smart-speakers",
+    name: { ar: "سماعات ذكية", en: "Smart Speakers" },
+    description: {
+      ar: "سماعات وشاشات ذكية بالمساعد الصوتي أليكسا وياسمينا للتحكم في بيتك بالصوت.",
+      en: "Alexa and Yasmina smart speakers and displays for hands-free voice control.",
+    },
+    imageUrl: "/images/products/alexa/echo-dot-5.jpg",
+    icon: "Speaker",
+    parentId: null,
+    order: 6,
     active: true,
   },
 ];
@@ -725,15 +751,15 @@ export const brands: BrandSeed[] = [
     active: true,
   },
   {
-    id: "brand-alyssa",
-    slug: "alyssa",
-    name: { ar: "يسكا", en: "Allysa" },
+    id: "brand-alexa",
+    slug: "alexa",
+    name: { ar: "أليكسا", en: "Alexa" },
     description: {
-      ar: "علامة تجارية لأنظمة المنزل الذكي.",
-      en: "A smart-home systems brand.",
+      ar: "سماعات وشاشات ذكية من أمازون بالمساعد الصوتي أليكسا.",
+      en: "Amazon smart speakers and displays powered by Alexa.",
     },
-    logoUrl: "/images/seed/brand-alyssa.svg",
-    website: "https://example.com",
+    logoUrl: "/images/seed/brand-alexa.svg",
+    website: "https://www.amazon.com/alexa/",
     order: 17,
     active: true,
   },
@@ -742,11 +768,11 @@ export const brands: BrandSeed[] = [
     slug: "yasmin",
     name: { ar: "ياسمينا", en: "Yasmin" },
     description: {
-      ar: "علامة تجارية للديكور والإكسسوارات.",
-      en: "A decoration and accessories brand.",
+      ar: "سماعات ذكية عربية بالذكاء الاصطناعي من يانجو.",
+      en: "Arabic AI-powered smart speakers by Yango.",
     },
     logoUrl: "/images/seed/brand-yasmin.svg",
-    website: "https://example.com",
+    website: "https://eg.get-yasmina.com/",
     order: 18,
     active: true,
   },
@@ -895,7 +921,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-aqara",
     tagIds: ["tag-zigbee", "tag-homekit", "tag-alexa", "tag-google-home"],
     baseSku: "AQ-SW-H1",
-    price: 1250,
+    price: 1750,
     discount: percent(15),
     imageFamily: "switch",
     featured: true,
@@ -928,7 +954,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-aqara",
     tagIds: ["tag-zigbee", "tag-alexa", "tag-google-home"],
     baseSku: "AQ-PLUG-EU",
-    price: 950,
+    price: 1450,
     stock: 25,
     imageFamily: "plug",
     featured: true,
@@ -954,7 +980,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-sonoff",
     tagIds: ["tag-wifi", "tag-alexa", "tag-google-home"],
     baseSku: "SN-T3-3G",
-    price: 1150,
+    price: 1650,
     discount: percent(10),
     imageFamily: "switch",
     newArrival: true,
@@ -984,7 +1010,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-sonoff",
     tagIds: ["tag-wifi", "tag-alexa"],
     baseSku: "SN-BASIC-R4",
-    price: 450,
+    price: 950,
     stock: 40,
     imageFamily: "module",
     specs: [
@@ -1009,7 +1035,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-tuya",
     tagIds: ["tag-wifi", "tag-alexa", "tag-google-home"],
     baseSku: "TY-SOCKET-16",
-    price: 380,
+    price: 880,
     discount: percent(20),
     stock: 60,
     imageFamily: "plug",
@@ -1036,7 +1062,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-cordless",
     tagIds: ["tag-zigbee", "tag-alexa", "tag-google-home"],
     baseSku: "CD-CURTAIN-ZB",
-    price: 2850,
+    price: 3350,
     discount: percent(12),
     stock: 15,
     imageFamily: "curtain",
@@ -1063,7 +1089,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-moes",
     tagIds: ["tag-wifi", "tag-alexa"],
     baseSku: "MOES-CURTAIN-WF",
-    price: 2450,
+    price: 2950,
     stock: 12,
     imageFamily: "curtain",
     specs: [
@@ -1088,7 +1114,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-aqara",
     tagIds: ["tag-zigbee", "tag-matter", "tag-homekit", "tag-alexa", "tag-google-home"],
     baseSku: "AQ-HUB-M3",
-    price: 3200,
+    price: 3700,
     stock: 8,
     imageFamily: "hub",
     featured: true,
@@ -1115,7 +1141,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-tuya",
     tagIds: ["tag-zigbee", "tag-wifi"],
     baseSku: "TY-ZB-GW",
-    price: 750,
+    price: 1250,
     discount: percent(10),
     stock: 22,
     imageFamily: "hub",
@@ -1141,7 +1167,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-aqara",
     tagIds: ["tag-zigbee", "tag-homekit", "tag-alexa"],
     baseSku: "AQ-MOTION-P1",
-    price: 850,
+    price: 1350,
     discount: percent(20),
     stock: 30,
     imageFamily: "sensor",
@@ -1168,7 +1194,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-aqara",
     tagIds: ["tag-matter", "tag-homekit"],
     baseSku: "AQ-DOOR-P2",
-    price: 720,
+    price: 1220,
     discount: percent(10),
     stock: 26,
     imageFamily: "sensor",
@@ -1195,7 +1221,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-sonoff",
     tagIds: ["tag-zigbee", "tag-alexa"],
     baseSku: "SN-SNZB-02D",
-    price: 480,
+    price: 980,
     stock: 35,
     imageFamily: "sensor",
     specs: [
@@ -1220,7 +1246,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-tuya",
     tagIds: ["tag-zigbee", "tag-alexa"],
     baseSku: "TY-LEAK-01",
-    price: 390,
+    price: 890,
     discount: percent(15),
     stock: 28,
     imageFamily: "sensor",
@@ -1246,7 +1272,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-philips-hue",
     tagIds: ["tag-zigbee", "tag-homekit", "tag-alexa", "tag-google-home"],
     baseSku: "PH-HUE-E27",
-    price: 1450,
+    price: 1950,
     discount: percent(10),
     stock: 18,
     imageFamily: "lighting",
@@ -1274,7 +1300,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-philips-hue",
     tagIds: ["tag-zigbee", "tag-homekit", "tag-alexa"],
     baseSku: "PH-STRIP-2M",
-    price: 2350,
+    price: 2850,
     stock: 10,
     imageFamily: "lighting",
     specs: [
@@ -1299,7 +1325,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-tuya",
     tagIds: ["tag-wifi", "tag-alexa", "tag-google-home"],
     baseSku: "TY-BULB-RGB",
-    price: 320,
+    price: 820,
     discount: percent(25),
     stock: 65,
     imageFamily: "lighting",
@@ -1326,7 +1352,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-the-lux",
     tagIds: ["tag-zigbee", "tag-alexa"],
     baseSku: "LX-DOWN-7W",
-    price: 420,
+    price: 920,
     discount: percent(10),
     stock: 45,
     imageFamily: "lighting",
@@ -1355,7 +1381,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-avatto",
     tagIds: ["tag-wifi", "tag-alexa", "tag-google-home"],
     baseSku: "AV-RELAY-PM",
-    price: 890,
+    price: 1390,
     stock: 20,
     imageFamily: "module",
     featured: true,
@@ -1381,7 +1407,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-hazer",
     tagIds: ["tag-wifi", "tag-alexa"],
     baseSku: "HZ-DIMMER",
-    price: 1350,
+    price: 1850,
     discount: fixed(120),
     stock: 14,
     imageFamily: "module",
@@ -1407,7 +1433,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-dahua",
     tagIds: ["tag-wifi", "tag-alexa"],
     baseSku: "DH-CAM-25K",
-    price: 1850,
+    price: 2350,
     discount: percent(15),
     stock: 14,
     imageFamily: "camera",
@@ -1434,7 +1460,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-tuya",
     tagIds: ["tag-wifi", "tag-alexa"],
     baseSku: "TY-DOORBELL",
-    price: 2200,
+    price: 2700,
     discount: percent(10),
     stock: 9,
     imageFamily: "camera",
@@ -1461,7 +1487,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-aqara",
     tagIds: ["tag-matter", "tag-homekit", "tag-bluetooth"],
     baseSku: "AQ-LOCK-U200",
-    price: 8900,
+    price: 9400,
     discount: percent(8),
     imageFamily: "lock",
     featured: true,
@@ -1492,7 +1518,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-hidvision",
     tagIds: ["tag-wifi", "tag-bluetooth", "tag-alexa"],
     baseSku: "HV-LOCK-WIFI",
-    price: 4200,
+    price: 4700,
     stock: 3,
     imageFamily: "lock",
     newArrival: true,
@@ -1522,7 +1548,7 @@ export const products: ProductSeed[] = [
     brandId: "brand-philips-hue",
     tagIds: ["tag-zigbee", "tag-homekit", "tag-alexa"],
     baseSku: "PH-MOTION",
-    price: 1600,
+    price: 2100,
     stock: 12,
     imageFamily: "sensor",
     specs: [
@@ -1530,6 +1556,240 @@ export const products: ProductSeed[] = [
       spec("زاوية الكشف", "Detection angle", "100°", "100°", 1),
       spec("البطارية", "Battery", "AA حتى سنتين", "AA up to 2 years", 2),
     ],
+  }),
+  product({
+    id: "prod-alexa-echo-dot-5",
+    slug: "alexa-echo-dot-5",
+    name: {
+      ar: "سماعة أليكسا إيكو دوت الجيل الخامس",
+      en: "Amazon Echo Dot (5th Gen)",
+    },
+    shortDescription: {
+      ar: "سماعة ذكية صغيرة بصوت قوي ومساعد أليكسا.",
+      en: "A compact smart speaker with rich sound and Alexa.",
+    },
+    description: {
+      ar: "إيكو دوت الجيل الخامس بيقدم صوت أوضح وباس أعمق في تصميم صغير، مع مساعد أليكسا للتحكم في أجهزة البيت الذكية وسماع الموسيقى والأخبار وضبط المنبهات.",
+      en: "Echo Dot 5th Gen delivers clearer vocals and deeper bass in a compact design, with Alexa to control compatible smart devices, play music and news, and set alarms.",
+    },
+    categoryId: "cat-smart-speakers",
+    brandId: "brand-alexa",
+    tagIds: ["tag-wifi", "tag-alexa"],
+    baseSku: "ALX-DOT5",
+    price: 3799,
+    stock: 15,
+    imageUrls: ["/images/products/alexa/echo-dot-5.jpg"],
+    featured: true,
+    newArrival: true,
+    specs: [
+      spec("المساعد الصوتي", "Voice assistant", "أليكسا", "Alexa", 0),
+      spec("الاتصال", "Connectivity", "Wi-Fi + Bluetooth", "Wi-Fi + Bluetooth", 1),
+      spec("الصوت", "Speaker", "سماعة أمامية 1.73 بوصة", "1.73\" front-firing speaker", 2),
+      spec("الأبعاد", "Dimensions", "100 × 100 × 89 مم", "100 × 100 × 89 mm", 3),
+    ],
+    howItWorks: {
+      ar: "وصّل السماعة بالكهرباء والواي فاي، وربطها بتطبيق أليكسا، وبعدها تقدر تطلب أغاني أو تتحكم في الأجهزة المتوافقة بصوتك.",
+      en: "Plug it in, connect to Wi-Fi and set it up in the Alexa app, then ask for music or control compatible smart devices by voice.",
+    },
+    installationTips: {
+      ar: "حط السماعة في مكان قريب من الراوتر بعيد عن ضوضاء التكييف، وتأكد من كلمة سر الواي فاي قبل الإعداد.",
+      en: "Place it near your router away from air-conditioner noise, and have your Wi-Fi password ready during setup.",
+    },
+    whatsInBox: {
+      ar: "سماعة إيكو دوت 5 + محول طاقة + دليل سريع",
+      en: "Echo Dot (5th Gen) + power adapter + quick start guide",
+    },
+  }),
+  product({
+    id: "prod-alexa-echo-show-5",
+    slug: "alexa-echo-show-5",
+    name: {
+      ar: "شاشة أليكسا إيكو شو 5 الذكية",
+      en: "Amazon Echo Show 5 Smart Display",
+    },
+    shortDescription: {
+      ar: "شاشة ذكية 5.5 بوصة بصوت محسّن ومساعد أليكسا.",
+      en: "A 5.5-inch smart display with improved sound and Alexa.",
+    },
+    description: {
+      ar: "إيكو شو 5 بيجمع بين شاشة لمس 5.5 بوصة وصوت قوي، عشان تشوف الطقس والأخبار وتجراء مكالمات فيديو وتتحكم في كاميرات وأجهزة البيت الذكية بصوتك أو بلمسة.",
+      en: "Echo Show 5 combines a 5.5-inch touchscreen with rich sound so you can check weather and news, make video calls and control compatible cameras and smart devices by voice or touch.",
+    },
+    categoryId: "cat-smart-speakers",
+    brandId: "brand-alexa",
+    tagIds: ["tag-wifi", "tag-alexa"],
+    baseSku: "ALX-SHOW5",
+    price: 5999,
+    stock: 10,
+    imageUrls: ["/images/products/alexa/echo-show-5.jpg"],
+    featured: true,
+    newArrival: true,
+    specs: [
+      spec("الشاشة", "Display", "5.5 بوصة لمس", "5.5\" touchscreen", 0),
+      spec("الكاميرا", "Camera", "كاميرا مدمجة", "Built-in camera", 1),
+      spec("الاتصال", "Connectivity", "Wi-Fi + Bluetooth", "Wi-Fi + Bluetooth", 2),
+      spec("الأبعاد", "Dimensions", "147 × 91 × 82 مم", "147 × 91 × 82 mm", 3),
+    ],
+    howItWorks: {
+      ar: "شغّل الشاشة واربطها بالواي فاي وتطبيق أليكسا، وبعدها تتحكم في أجهزة البيت المتوافقة وتشوف الكاميرات وتشغّل المحتوى بصوتك.",
+      en: "Power it on, connect to Wi-Fi and the Alexa app, then control compatible smart devices, view cameras and play content by voice.",
+    },
+    installationTips: {
+      ar: "حط الشاشة على كومود أو مكتب قريب من فيش كهرباء، وممكن تقفل الكاميرا بغطاء مدمج وقت ما تحب.",
+      en: "Place it on a nightstand or desk near a power outlet; the built-in camera shutter can be closed whenever you like.",
+    },
+    whatsInBox: {
+      ar: "إيكو شو 5 + محول طاقة + دليل سريع",
+      en: "Echo Show 5 + power adapter + quick start guide",
+    },
+  }),
+  product({
+    id: "prod-yasmin-mini",
+    slug: "yasmin-mini-ai-speaker",
+    name: {
+      ar: "سماعة ياسمينا ميني الذكية",
+      en: "Yasmina Mini AI Smart Speaker",
+    },
+    shortDescription: {
+      ar: "سماعة ذكية عربية بالذكاء الاصطناعي بجودة صوت 12 واط.",
+      en: "An Arabic AI smart speaker with 12W sound.",
+    },
+    description: {
+      ar: "ياسمينا ميني مساعدك الصوتي العربي بالذكاء الاصطناعي: بتتكلم عربي وإنجليزي، بتشغل القرآن والموسيقى، بتضبط مواقيت الصلاة والتذكيرات، وبتتحكم في أجهزة منزلك الذكية بصوتك.",
+      en: "Yasmina Mini is your Arabic AI voice assistant: it speaks Arabic and English, plays Quran and music, handles prayer times and reminders, and controls compatible smart-home devices by voice.",
+    },
+    categoryId: "cat-smart-speakers",
+    brandId: "brand-yasmin",
+    tagIds: ["tag-wifi"],
+    baseSku: "YSM-MINI",
+    price: 5499,
+    discount: fixed(500),
+    stock: 20,
+    imageUrls: [
+      "/images/products/yasmin/yasmina-mini.jpg",
+      "/images/products/yasmin/yasmina-mini-grey.jpg",
+    ],
+    featured: true,
+    newArrival: true,
+    specs: [
+      spec("المساعد الذكي", "AI assistant", "ياسمينا (عربي وإنجليزي)", "Yasmina (Arabic & English)", 0),
+      spec("القدرة الصوتية", "Sound output", "12 واط", "12 W", 1),
+      spec("الاتصال", "Connectivity", "Wi-Fi + Bluetooth 5.0", "Wi-Fi + Bluetooth 5.0", 2),
+      spec("الميكروفونات", "Microphones", "3 ميكروفونات", "3 microphones", 3),
+    ],
+    howItWorks: {
+      ar: "وصّل ياسمينا بالكهرباء والواي فاي، واعمل الإعداد من تطبيق Yango Play، وبعدها اطلب منها تشغّل الموسيقى أو القرآن أو تتحكم في أجهزة البيت المتوافقة.",
+      en: "Plug Yasmina in, connect to Wi-Fi and finish setup in the Yango Play app, then ask it to play music or Quran or control compatible smart-home devices.",
+    },
+    installationTips: {
+      ar: "حطها في مكان مفتوح بعيد عن الحوائط السميكة عشان تسمعك بوضوح، وتأكد من تغطية الواي فاي.",
+      en: "Place it in an open spot away from thick walls so it hears you clearly, and make sure Wi-Fi coverage is good.",
+    },
+    whatsInBox: {
+      ar: "سماعة ياسمينا ميني + محول طاقة + دليل استخدام",
+      en: "Yasmina Mini + power adapter + user guide",
+    },
+    warranty: {
+      ar: "ضمان 12 شهرًا",
+      en: "12-month warranty",
+    },
+  }),
+  product({
+    id: "prod-yasmin-lite",
+    slug: "yasmin-lite-kids-speaker",
+    name: {
+      ar: "سماعة ياسمينا لايت الذكية للأطفال",
+      en: "Yasmina Lite Kids AI Speaker",
+    },
+    shortDescription: {
+      ar: "سماعة ذكية للأطفال بقصص وأغاني وتحكم أبوي.",
+      en: "A kids' smart speaker with stories, songs and parental controls.",
+    },
+    description: {
+      ar: "ياسمينا لايت صُممت للأطفال: بتحكي قصص وأغاني، بتساعد في المذاكرة والواجبات، بتتكلم عربي وإنجليزي، ومعاها رقابة أبوية ومحتوى آمن مناسب للأطفال.",
+      en: "Yasmina Lite is made for kids: it tells stories and plays songs, helps with homework, speaks Arabic and English, and includes parental controls and kid-safe content.",
+    },
+    categoryId: "cat-smart-speakers",
+    brandId: "brand-yasmin",
+    tagIds: ["tag-wifi"],
+    baseSku: "YSM-LITE",
+    price: 4999,
+    stock: 20,
+    imageUrls: [
+      "/images/products/yasmin/yasmina-lite.jpg",
+      "/images/products/yasmin/yasmina-lite-pink.jpg",
+    ],
+    featured: true,
+    newArrival: true,
+    specs: [
+      spec("المساعد الذكي", "AI assistant", "ياسمينا (عربي وإنجليزي)", "Yasmina (Arabic & English)", 0),
+      spec("القدرة الصوتية", "Sound output", "6 واط", "6 W", 1),
+      spec("الاتصال", "Connectivity", "Wi-Fi + Bluetooth 5.0", "Wi-Fi + Bluetooth 5.0", 2),
+      spec("الرقابة الأبوية", "Parental controls", "مدعومة", "Supported", 3),
+    ],
+    howItWorks: {
+      ar: "وصّلها بالواي فاي واعمل الإعداد من تطبيق Yango Play، وبعدها الطفل يقدر يطلب قصص أو أغاني أو يسأل أسئلة تعليمية تحت رقابتك.",
+      en: "Connect it to Wi-Fi and set it up in the Yango Play app, then your child can ask for stories, songs or learning questions under your parental controls.",
+    },
+    installationTips: {
+      ar: "حطها في أوضة الأطفال على مسافة من السرير، واضبط المحتوى المناسب من إعدادات التطبيق.",
+      en: "Place it in the kids' room near the bed and adjust age-appropriate content from the app settings.",
+    },
+    whatsInBox: {
+      ar: "سماعة ياسمينا لايت + محول طاقة + دليل استخدام",
+      en: "Yasmina Lite + power adapter + user guide",
+    },
+    warranty: {
+      ar: "ضمان 12 شهرًا",
+      en: "12-month warranty",
+    },
+  }),
+  product({
+    id: "prod-yasmin-midi",
+    slug: "yasmin-midi-smart-speaker",
+    name: {
+      ar: "سماعة ياسمينا ميدي الذكية",
+      en: "Yasmina Midi Smart Speaker",
+    },
+    shortDescription: {
+      ar: "سماعة ذكية بقوة 24 واط ودعم Zigbee للتحكم في البيت.",
+      en: "A 24W smart speaker with Zigbee for whole-home control.",
+    },
+    description: {
+      ar: "ياسمينا ميدي سماعة ذكية بصوت عميق وقوي 24 واط، وبتحتوي على دعم Zigbee وواي فاي وبلوتوث عشان تكون مركز منزلك الذكي وتتحكم في الأجهزة المتوافقة بصوتك بالعربي أو الإنجليزي.",
+      en: "Yasmina Midi is a smart speaker with deep 24W sound and built-in Zigbee, Wi-Fi and Bluetooth so it can act as your smart-home hub and control compatible devices in Arabic or English.",
+    },
+    categoryId: "cat-smart-speakers",
+    brandId: "brand-yasmin",
+    tagIds: ["tag-wifi", "tag-zigbee"],
+    baseSku: "YSM-MIDI",
+    price: 6499,
+    stock: 10,
+    imageUrls: ["/images/products/yasmin/yasmina-midi.jpg"],
+    featured: true,
+    newArrival: true,
+    specs: [
+      spec("المساعد الذكي", "AI assistant", "ياسمينا (عربي وإنجليزي)", "Yasmina (Arabic & English)", 0),
+      spec("القدرة الصوتية", "Sound output", "24 واط", "24 W", 1),
+      spec("الاتصال", "Connectivity", "Wi-Fi + Zigbee + Bluetooth 5.0", "Wi-Fi + Zigbee + Bluetooth 5.0", 2),
+      spec("الميكروفونات", "Microphones", "4 ميكروفونات", "4 microphones", 3),
+    ],
+    howItWorks: {
+      ar: "وصّل ياسمينا ميدي بالكهرباء والواي فاي وربطها بتطبيق Yango Play، وبعدها استخدمها كمساعد صوتي ومركز تحكم لأجهزة Zigbee والواي فاي المتوافقة.",
+      en: "Connect Yasmina Midi to power and Wi-Fi, pair it with the Yango Play app, then use it as a voice assistant and hub for compatible Zigbee and Wi-Fi devices.",
+    },
+    installationTips: {
+      ar: "حطها في مكان مركزي في الشقة عشان تغطي أكبر مساحة، وممكن تضيف أجهزة Zigbee المتوافقة من التطبيق.",
+      en: "Place it centrally in the home for the best coverage; compatible Zigbee devices can be added from the app.",
+    },
+    whatsInBox: {
+      ar: "سماعة ياسمينا ميدي + محول طاقة + دليل استخدام",
+      en: "Yasmina Midi + power adapter + user guide",
+    },
+    warranty: {
+      ar: "ضمان 12 شهرًا",
+      en: "12-month warranty",
+    },
   }),
 ];
 

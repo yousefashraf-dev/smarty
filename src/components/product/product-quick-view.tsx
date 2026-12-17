@@ -16,11 +16,8 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { formatPrice, pickLocalized, type AppLocale } from "@/lib/format";
-import { clientEnv } from "@/lib/env";
-import { useSiteSettings } from "@/components/providers/site-settings-provider";
-import { whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import type { ProductDetailData } from "@/lib/catalog/view";
 import type { ProductImage } from "@/types/models";
@@ -29,7 +26,6 @@ import {
   buildOptionSku,
   defaultOptionSelections,
   optionPriceDelta,
-  optionSummary,
   selectedOptions,
   type OptionSelections,
 } from "@/lib/catalog/options";
@@ -78,8 +74,8 @@ export function ProductQuickView({
 }: ProductQuickViewProps) {
   const t = useTranslations("product");
   const locale = useLocale() as AppLocale;
-  const settings = useSiteSettings();
   const addLine = useCartStore((state) => state.addLine);
+  const router = useRouter();
 
   const initialVariant = useMemo(
     () =>
@@ -125,7 +121,6 @@ export function ProductQuickView({
     [product.optionGroups, selections],
   );
   const optionsDelta = optionPriceDelta(chosenOptions);
-  const optionsSummary = optionSummary(chosenOptions, locale);
   const resolvedSku = buildOptionSku(
     selectedVariant?.sku ?? product.baseSku,
     chosenOptions,
@@ -153,13 +148,6 @@ export function ProductQuickView({
     ? pickLocalized(selectedVariant.name, locale)
     : "";
 
-  const productUrl = `${clientEnv.siteUrl}/${locale}/product/${product.slug}`;
-  const optionsLine = optionsSummary ? `\n${t("selectedOptions")}: ${optionsSummary}` : "";
-  const whatsappMessage =
-    locale === "ar"
-      ? `مرحباً سمارتي، عايز أطلب:\n${name}${variantLabel ? ` (${variantLabel})` : ""}${optionsLine}\nالكمية: ${quantity}\nالسعر: ${formatPrice(unitPrice * quantity, locale)}\n${productUrl}`
-      : `Hello Smarty, I'd like to order:\n${name}${variantLabel ? ` (${variantLabel})` : ""}${optionsLine}\nQuantity: ${quantity}\nPrice: ${formatPrice(unitPrice * quantity, locale)}\n${productUrl}`;
-  const whatsappUrl = whatsappHref(whatsappMessage, settings.whatsappNumber);
 
   function selectVariant(variantId: string) {
     setSelectedVariantId(variantId);
@@ -176,7 +164,7 @@ export function ProductQuickView({
     window.dispatchEvent(new Event("smarty:open-cart"));
   }
 
-  function handleAddToCart() {
+  function addCurrentToCart(navigateToCart: boolean) {
     if (!inStock) return;
 
     addLine({
@@ -204,10 +192,24 @@ export function ProductQuickView({
       })),
     });
 
+    if (navigateToCart) {
+      router.push("/cart");
+      return;
+    }
+
     toast.success(t("added"), {
       description: name,
       action: { label: t("viewCart"), onClick: openCart },
     });
+  }
+
+  function handleAddToCart() {
+    addCurrentToCart(false);
+  }
+
+  function handleOrderNow() {
+    if (!inStock) return;
+    addCurrentToCart(true);
   }
 
   return (
@@ -454,15 +456,15 @@ export function ProductQuickView({
             </div>
 
             <Button
-              asChild
+              type="button"
               variant="outline"
               size="lg"
               className="w-full gap-2 border-white/70 bg-white/70"
+              disabled={!inStock}
+              onClick={handleOrderNow}
             >
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="size-4" />
-                {t("askOnWhatsapp")}
-              </a>
+              <MessageCircle className="size-4" />
+              {t("askOnWhatsapp")}
             </Button>
 
             <div className="grid gap-2 rounded-2xl border border-white/60 bg-white/50 p-3 text-[11px] text-muted-foreground sm:grid-cols-3">

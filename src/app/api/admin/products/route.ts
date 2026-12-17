@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { verifyAdminSession } from "@/lib/auth/session";
+import { isSameOrigin, safeErrorMessage } from "@/lib/auth/security";
 import { createProduct, listProducts } from "@/lib/products/store";
 import { productInputSchema } from "@/schemas/product";
 
@@ -32,6 +33,9 @@ export async function POST(request: Request) {
   if (!session?.admin) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
+  }
 
   try {
     const json = await request.json();
@@ -40,7 +44,9 @@ export async function POST(request: Request) {
     revalidateCatalogue(product.slug);
     return NextResponse.json({ ok: true, id: product.id, product });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Invalid product";
-    return NextResponse.json({ ok: false, error: message }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: safeErrorMessage(error, "Invalid product") },
+      { status: 400 },
+    );
   }
 }

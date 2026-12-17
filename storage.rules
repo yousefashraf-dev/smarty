@@ -13,8 +13,13 @@ service firebase.storage {
       return request.auth != null && request.auth.token.admin == true;
     }
 
-    function isImage() {
-      return request.resource.contentType.matches('image/.*');
+    function isAllowedImage() {
+      return request.resource.contentType in [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/avif'
+      ];
     }
 
     function underLimit() {
@@ -24,27 +29,27 @@ service firebase.storage {
     // Public read for storefront imagery.
     match /products/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && underLimit();
+      allow write: if isAdmin() && isAllowedImage() && underLimit();
     }
 
     match /brands/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && underLimit();
+      allow write: if isAdmin() && isAllowedImage() && underLimit();
     }
 
     match /partners/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && underLimit();
+      allow write: if isAdmin() && isAllowedImage() && underLimit();
     }
 
     match /banners/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && underLimit();
+      allow write: if isAdmin() && isAllowedImage() && underLimit();
     }
 
     match /categories/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isImage() && underLimit();
+      allow write: if isAdmin() && isAllowedImage() && underLimit();
     }
 
     match /{allPaths=**} {

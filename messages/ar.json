@@ -148,6 +148,14 @@
         "kitchen": "المطبخ",
         "bedroom": "غرفة نوم"
       }
+    },
+    "collection": {
+      "eyebrow": "مجموعات مميزة",
+      "title": "أليكسا وياسمينا",
+      "description": "سماعات وشاشات ذكية بالمساعد الصوتي والذكاء الاصطناعي العربي، متاحة للطلب أونلاين.",
+      "viewAll": "تصفح العلامات",
+      "viewBrand": "تسوق المنتجات",
+      "badge": "للبيع"
     }
   },
   "shop": {
@@ -243,7 +251,10 @@
     "count": "{count, plural, =0 {لا منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجاً} other {# منتج}}",
     "shopBrand": "تسوق العلامة",
     "emptyTitle": "لا توجد علامات",
-    "emptyDescription": "أضف العلامات من لوحة التحكم."
+    "emptyDescription": "أضف العلامات من لوحة التحكم.",
+    "brandEmptyTitle": "منتجات {brand} هتظهر هنا",
+    "brandEmptyDescription": "لسه مفيش منتجات مضافة للعلامة دي. تصفح باقي المتجر أو تواصل معنا.",
+    "allProducts": "كل المنتجات"
   },
   "cart": {
     "title": "السلة",
@@ -269,21 +280,34 @@
     "phone": "الموبايل",
     "address": "العنوان",
     "notes": "ملاحظات",
-    "sendOrder": "ابعت الطلب على واتساب",
-    "orderNote": "هيتم فتح واتساب برسالة فيها الفاتورة كاملة.",
+    "sendOrder": "تأكيد الطلب",
+    "orderNote": "هنحفظ طلبك ونفتح واتساب لتأكيده مع فريق سمارتي.",
     "validationName": "اكتب اسمك.",
     "validationPhone": "اكتب رقم موبايل مصري صحيح.",
     "validationCart": "السلة فاضية.",
     "namePlaceholder": "اسمك",
     "phonePlaceholder": "01xxxxxxxxx",
-    "addressPlaceholder": "المحافظة والمنطقة",
+    "addressPlaceholder": "الشارع، رقم العمارة، الدور",
     "notesPlaceholder": "أي تفاصيل إضافية",
     "invoiceTitle": "فاتورة طلب — سمارتي",
     "invoiceProducts": "المنتجات",
     "invoiceCustomer": "بيانات العميل",
     "invoiceInstallationYes": "مع التركيب",
     "invoiceInstallationNo": "بدون تركيب",
-    "continueShopping": "أكمل التسوق"
+    "continueShopping": "أكمل التسوق",
+    "governorate": "المحافظة",
+    "governoratePlaceholder": "اختار المحافظة",
+    "city": "المدينة / المنطقة",
+    "cityPlaceholder": "مثال: مدينة نصر",
+    "validationGovernorate": "اختار المحافظة.",
+    "validationCity": "اكتب المدينة أو المنطقة.",
+    "validationAddress": "اكتب العنوان بالتفصيل.",
+    "orderFailed": "تعذر حفظ الطلب، جرّب تاني.",
+    "sending": "جارٍ حفظ الطلب...",
+    "orderSaved": "تم حفظ طلبك بنجاح",
+    "orderSavedDesc": "افتح واتساب وابعت رسالة التأكيد عشان فريقنا يكمّل معاك تفاصيل الدفع والتوصيل.",
+    "orderNumber": "رقم الطلب",
+    "confirmOnWhatsapp": "تأكيد الطلب على واتساب"
   },
   "protocol": {
     "eyebrow": "دليل البيت الذكي",

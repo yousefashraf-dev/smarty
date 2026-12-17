@@ -25,7 +25,7 @@ export async function generateMetadata({
       languages: {
         ar: "/ar/brands",
         en: "/en/brands",
-        "x-default": "/ar/brands",
+        "x-default": "/en/brands",
       },
     },
   };
@@ -80,7 +80,7 @@ export default async function BrandsPage({
             return (
               <Link
                 key={brand.id}
-                href={`/shop?brand=${brand.slug}`}
+                href={`/brands/${brand.slug}`}
                 className="group flex flex-col rounded-3xl border border-border/70 bg-white/65 p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
               >
                 <div className="flex items-start justify-between gap-3">

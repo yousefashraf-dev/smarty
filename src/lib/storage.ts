@@ -35,8 +35,11 @@ export interface SignedUpload {
   apiKey: string;
   timestamp: number;
   folder: string;
+  allowedFormats: string;
   signature: string;
 }
+
+export const ALLOWED_UPLOAD_FORMATS = "jpg,jpeg,png,webp,avif";
 
 const ROOT_FOLDER = "smarty";
 
@@ -124,8 +127,15 @@ export function createUploadSignature(folder: StorageFolder): SignedUpload {
   configureCloudinary();
   const timestamp = Math.floor(Date.now() / 1000);
   const folderName = folderPath(folder);
+  // Sign the allowed formats too so Cloudinary rejects anything else
+  // (e.g. SVG/HTML) that could be abused for stored XSS or oversized uploads.
+  const params = {
+    timestamp,
+    folder: folderName,
+    allowed_formats: ALLOWED_UPLOAD_FORMATS,
+  };
   const signature = cloudinary.utils.api_sign_request(
-    { timestamp, folder: folderName },
+    params,
     serverEnv.cloudinaryApiSecret,
   );
 
@@ -134,6 +144,7 @@ export function createUploadSignature(folder: StorageFolder): SignedUpload {
     apiKey: serverEnv.cloudinaryApiKey,
     timestamp,
     folder: folderName,
+    allowedFormats: ALLOWED_UPLOAD_FORMATS,
     signature,
   };
 }

@@ -46,6 +46,7 @@ export async function uploadToCloudinary(
   fd.append("timestamp", String(sig.timestamp));
   fd.append("signature", sig.signature);
   fd.append("folder", sig.folder);
+  fd.append("allowed_formats", sig.allowedFormats);
 
   const up = await fetch(
     `https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`,

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { verifyAdminSession } from "@/lib/auth/session";
+import { isSameOrigin, safeErrorMessage } from "@/lib/auth/security";
 import { getSiteSettings, saveSiteSettings } from "@/lib/settings/store";
 import { siteSettingsInputSchema } from "@/schemas/settings";
 
@@ -18,6 +19,9 @@ export async function PUT(request: Request) {
   if (!session?.admin) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
+  }
 
   try {
     const json = await request.json();
@@ -30,7 +34,9 @@ export async function PUT(request: Request) {
     }
     return NextResponse.json({ ok: true, settings });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Invalid settings";
-    return NextResponse.json({ ok: false, error: message }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: safeErrorMessage(error, "Invalid settings") },
+      { status: 400 },
+    );
   }
 }

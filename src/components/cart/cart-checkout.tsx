@@ -2,13 +2,26 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Minus, Plus, ShoppingBag, Trash2, Wrench } from "lucide-react";
+import {
+  CheckCircle2,
+  Loader2,
+  MessageCircle,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+  Wrench,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { whatsappHref } from "@/lib/whatsapp";
 import { formatPrice, pickLocalized, type AppLocale } from "@/lib/format";
-import { INSTALLATION_FEE_PERCENT } from "@/lib/constants";
+import { isValidEgyptianPhone } from "@/lib/arabic";
+import {
+  GOVERNORATES,
+  INSTALLATION_FEE_PERCENT,
+} from "@/lib/constants";
 import {
   cartCount,
   cartSavings,
@@ -19,7 +32,12 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-const EGYPT_MOBILE = /^01[0125]\d{8}$/;
+interface OrderResult {
+  orderNumber: string;
+  grandTotal: number;
+  currency: string;
+  whatsappHref: string;
+}
 
 function Field({
   label,
@@ -45,13 +63,18 @@ export function CartCheckout() {
   const lines = useCartStore((state) => state.lines);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeLine = useCartStore((state) => state.removeLine);
+  const clear = useCartStore((state) => state.clear);
 
   const [withInstallation, setWithInstallation] = useState(true);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [governorate, setGovernorate] = useState("");
+  const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [result, setResult] = useState<OrderResult | null>(null);
 
   const count = cartCount(lines);
   const subtotal = cartSubtotal(lines);
@@ -62,7 +85,7 @@ export function CartCheckout() {
   const total = subtotal + installationFee;
   const currency = locale === "ar" ? "ج.م" : "EGP";
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
 
@@ -74,85 +97,143 @@ export function CartCheckout() {
       setError(t("validationName"));
       return;
     }
-    if (!EGYPT_MOBILE.test(phone.trim())) {
+    if (!isValidEgyptianPhone(phone.trim())) {
       setError(t("validationPhone"));
       return;
     }
+    if (!governorate) {
+      setError(t("validationGovernorate"));
+      return;
+    }
+    if (city.trim().length < 2) {
+      setError(t("validationCity"));
+      return;
+    }
+    if (address.trim().length < 3) {
+      setError(t("validationAddress"));
+      return;
+    }
 
-    const productLines = lines.map((line, index) => {
-      const name = pickLocalized(line.name, locale);
-      const color = line.color
-        ? ` (${pickLocalized(line.color.name, locale)})`
-        : "";
-      const options = (line.options ?? [])
-        .map((option) => pickLocalized(option.valueLabel, locale))
-        .filter(Boolean)
-        .join(" · ");
-      const optionsText = options ? ` [${options}]` : "";
-      return `${index + 1}) ${name}${color}${optionsText} × ${line.quantity} = ${formatPrice(
-        line.unitPrice * line.quantity,
-        locale,
-        currency,
-      )}`;
-    });
+    setSubmitting(true);
 
-    const summaryLines =
-      locale === "ar"
-        ? [
-            t("invoiceTitle"),
-            "",
-            `— ${t("invoiceProducts")} —`,
-            ...productLines,
-            "",
-            `— ${t("total")} —`,
-            `${t("productsTotal")}: ${formatPrice(subtotal, locale, currency)}`,
-            `${t("installation")}: ${
-              withInstallation
-                ? `${t("invoiceInstallationYes")} (${INSTALLATION_FEE_PERCENT}%) — ${formatPrice(
-                    installationFee,
-                    locale,
-                    currency,
-                  )}`
-                : t("invoiceInstallationNo")
-            }`,
-            `${t("total")}: ${formatPrice(total, locale, currency)}`,
-            "",
-            `— ${t("invoiceCustomer")} —`,
-            `${t("name")}: ${name.trim()}`,
-            `${t("phone")}: ${phone.trim()}`,
-            `${t("address")}: ${address.trim() || "—"}`,
-            `${t("notes")}: ${notes.trim() || "—"}`,
-          ]
-        : [
-            t("invoiceTitle"),
-            "",
-            `— ${t("invoiceProducts")} —`,
-            ...productLines,
-            "",
-            `— ${t("total")} —`,
-            `${t("productsTotal")}: ${formatPrice(subtotal, locale, currency)}`,
-            `${t("installation")}: ${
-              withInstallation
-                ? `${t("invoiceInstallationYes")} (${INSTALLATION_FEE_PERCENT}%) — ${formatPrice(
-                    installationFee,
-                    locale,
-                    currency,
-                  )}`
-                : t("invoiceInstallationNo")
-            }`,
-            `${t("total")}: ${formatPrice(total, locale, currency)}`,
-            "",
-            `— ${t("invoiceCustomer")} —`,
-            `${t("name")}: ${name.trim()}`,
-            `${t("phone")}: ${phone.trim()}`,
-            `${t("address")}: ${address.trim() || "—"}`,
-            `${t("notes")}: ${notes.trim() || "—"}`,
-          ];
+    // Open the WhatsApp tab synchronously so popup blockers don't block it
+    // after the async order request completes.
+    let waTab: Window | null = null;
+    try {
+      waTab = window.open("about:blank", "_blank");
+      if (waTab) waTab.opener = null;
+    } catch {
+      waTab = null;
+    }
 
-    window.open(
-      whatsappHref(summaryLines.join("\n"), settings.whatsappNumber),
-      "_blank",
-      "noopener,noreferrer",
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer: {
+            fullName: name.trim(),
+            phone: phone.trim(),
+            governorate,
+            city: city.trim(),
+            address: address.trim(),
+            landmark: "",
+            notes: notes.trim(),
+          },
+          items: lines.map((line) => ({
+            productId: line.productId,
+            variantId: line.variantId,
+            quantity: line.quantity,
+            options: (line.options ?? []).map((option) => ({
+              groupKey: option.groupKey,
+              valueId: option.valueId,
+            })),
+          })),
+          withInstallation,
+          locale,
+        }),
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        orderNumber?: string;
+        grandTotal?: number;
+        currency?: string;
+        whatsappMessage?: string;
+      };
+
+      if (!response.ok || !data.ok || !data.orderNumber || !data.whatsappMessage) {
+        if (waTab && !waTab.closed) waTab.close();
+        setError(data.error || t("orderFailed"));
+        return;
+      }
+
+      const href = whatsappHref(data.whatsappMessage, settings.whatsappNumber);
+      clear();
+      setResult({
+        orderNumber: data.orderNumber,
+        grandTotal: data.grandTotal ?? total,
+        currency: data.currency ?? "EGP",
+        whatsappHref: href,
+      });
+
+      if (waTab && !waTab.closed) {
+        waTab.location.href = href;
+      } else {
+        window.open(href, "_blank", "noopener,noreferrer");
+      }
+    } catch {
+      if (waTab && !waTab.closed) waTab.close();
+      setError(t("orderFailed"));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (result) {
+    const resultCurrency =
+      result.currency === "EGP" ? (locale === "ar" ? "ج.م" : "EGP") : result.currency;
+    return (
+      <div className="mt-8 flex min-h-[45vh] flex-col items-center justify-center rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-soft">
+        <span className="grid size-20 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+          <CheckCircle2 className="size-10" />
+        </span>
+        <h2 className="mt-5 font-display text-2xl font-semibold text-brand-deep">
+          {t("orderSaved")}
+        </h2>
+        <p className="mt-2 max-w-md text-sm text-muted-foreground">
+          {t("orderSavedDesc")}
+        </p>
+        <div className="mt-4 rounded-2xl border border-border/70 bg-surface px-5 py-3 text-sm">
+          <p>
+            {t("orderNumber")}:{" "}
+            <span className="font-semibold text-brand-deep" dir="ltr">
+              {result.orderNumber}
+            </span>
+          </p>
+          <p className="mt-1">
+            {t("total")}:{" "}
+            <span className="font-semibold text-brand-deep">
+              {formatPrice(result.grandTotal, locale, resultCurrency)}
+            </span>
+          </p>
+        </div>
+        <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+          <Button asChild size="lg" className="gap-2">
+            <a
+              href={result.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="size-4" />
+              {t("confirmOnWhatsapp")}
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/shop">{t("continueShopping")}</Link>
+          </Button>
+        </div>
+      </div>
     );
   }
 
@@ -245,8 +326,7 @@ export function CartCheckout() {
                       <Trash2 className="size-4" />
                     </button>
                   </div>
-
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-3 flex items-center justify-between gap-2">
                     <div className="inline-flex items-center rounded-full border border-border bg-white">
                       <button
                         type="button"
@@ -319,6 +399,28 @@ export function CartCheckout() {
                 dir="ltr"
               />
             </Field>
+            <Field label={t("governorate")}>
+              <select
+                value={governorate}
+                onChange={(event) => setGovernorate(event.target.value)}
+                className="h-10 w-full rounded-md border border-input bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <option value="">{t("governoratePlaceholder")}</option>
+                {GOVERNORATES.map((item) => (
+                  <option key={item.code} value={item.code}>
+                    {pickLocalized(item.name, locale)}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("city")}>
+              <Input
+                value={city}
+                onChange={(event) => setCity(event.target.value)}
+                placeholder={t("cityPlaceholder")}
+                autoComplete="address-level2"
+              />
+            </Field>
           </div>
           <div className="mt-3 grid gap-3">
             <Field label={t("address")}>
@@ -381,7 +483,9 @@ export function CartCheckout() {
               )}
             >
               <span className="grid size-4 shrink-0 place-items-center rounded-full border border-border">
-                {!withInstallation && <span className="size-2 rounded-full bg-brand-600" />}
+                {!withInstallation && (
+                  <span className="size-2 rounded-full bg-brand-600" />
+                )}
               </span>
               <span className="flex-1 text-sm font-medium">
                 {t("withoutInstallation")}
@@ -428,8 +532,14 @@ export function CartCheckout() {
             </p>
           )}
 
-          <Button type="submit" size="lg" className="mt-4 w-full">
-            {t("sendOrder")}
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-4 w-full gap-2"
+            disabled={submitting}
+          >
+            {submitting && <Loader2 className="size-4 animate-spin" />}
+            {submitting ? t("sending") : t("sendOrder")}
           </Button>
           <p className="mt-2 text-center text-[11px] text-muted-foreground">
             {t("orderNote")}

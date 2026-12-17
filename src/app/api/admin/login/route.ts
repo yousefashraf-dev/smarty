@@ -6,6 +6,8 @@ import {
   createAdminSessionCookieValue,
   sessionMaxAgeSeconds,
 } from "@/lib/auth/session";
+import { clientIp, isSameOrigin } from "@/lib/auth/security";
+import { checkRateLimit, resetRateLimit } from "@/lib/auth/rate-limit";
 import { serverEnv } from "@/lib/env";
 
 const bodySchema = z.object({
@@ -14,27 +16,6 @@ const bodySchema = z.object({
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 8;
-const attempts = new Map<string, { count: number; resetAt: number }>();
-
-function clientKey(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  return (
-    forwarded?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "local"
-  );
-}
-
-function isRateLimited(key: string): boolean {
-  const now = Date.now();
-  const entry = attempts.get(key);
-  if (!entry || entry.resetAt <= now) {
-    attempts.set(key, { count: 1, resetAt: now + WINDOW_MS });
-    return false;
-  }
-  entry.count += 1;
-  return entry.count > MAX_ATTEMPTS;
-}
 
 function passwordsMatch(input: string, expected: string): boolean {
   const inputHash = createHash("sha256").update(input).digest();
@@ -42,12 +23,33 @@ function passwordsMatch(input: string, expected: string): boolean {
   return timingSafeEqual(inputHash, expectedHash);
 }
 
+function rateLimitKey(request: Request): string {
+  return `login:${clientIp(request)}`;
+}
+
 export async function POST(request: Request) {
-  const key = clientKey(request);
-  if (isRateLimited(key)) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json(
+      { ok: false, error: "طلب غير مصرح به." },
+      { status: 403 },
+    );
+  }
+
+  const key = rateLimitKey(request);
+  const limit = await checkRateLimit({
+    key,
+    limit: MAX_ATTEMPTS,
+    windowMs: WINDOW_MS,
+  });
+  if (!limit.allowed) {
     return NextResponse.json(
       { ok: false, error: "محاولات كثيرة، جرّب بعد شوية." },
-      { status: 429 },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(limit.retryAfterSeconds),
+        },
+      },
     );
   }
 
@@ -80,12 +82,13 @@ export async function POST(request: Request) {
     );
   }
 
-  attempts.delete(key);
+  await resetRateLimit(key);
 
   let cookieValue: string;
   try {
     cookieValue = createAdminSessionCookieValue();
   } catch {
+    console.error("[smarty] failed to create admin session cookie");
     return NextResponse.json(
       { ok: false, error: "إعدادات الجلسة ناقصة." },
       { status: 500 },
@@ -98,7 +101,7 @@ export async function POST(request: Request) {
     value: cookieValue,
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "strict",
     path: "/",
     maxAge: sessionMaxAgeSeconds(),
   });

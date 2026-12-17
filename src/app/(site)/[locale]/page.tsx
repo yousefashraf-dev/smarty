@@ -9,6 +9,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { isAppLocale } from "@/lib/format";
 import { getCatalog } from "@/lib/catalog/data";
 import { CatalogShowcase } from "@/components/home/catalog-showcase";
+import { FeaturedCollection } from "@/components/home/featured-collection";
 import { Hero } from "@/components/home/hero";
 import { HeroBannerSlider } from "@/components/home/hero-banner-slider";
 import { HomeExperience } from "@/components/home/home-experience";
@@ -95,6 +96,8 @@ export default async function HomePage({
           })}
         </section>
       </Container>
+
+      <FeaturedCollection catalog={catalog} locale={appLocale} />
 
       <PromoCarousel banners={promoBanners} />
 
