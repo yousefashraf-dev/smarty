@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { verifyAdminSession } from "@/lib/auth/session";
 import { isSameOrigin, safeErrorMessage } from "@/lib/auth/security";
 import { createProduct, listProducts } from "@/lib/products/store";
+import { prepareProductPayload } from "@/lib/products/prepare";
 import { productInputSchema } from "@/schemas/product";
 
 function revalidateCatalogue(slug?: string) {
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
 
   try {
     const json = await request.json();
-    const input = productInputSchema.parse(json);
+    const input = productInputSchema.parse(prepareProductPayload(json));
     const product = await createProduct(input);
     revalidateCatalogue(product.slug);
     return NextResponse.json({ ok: true, id: product.id, product });

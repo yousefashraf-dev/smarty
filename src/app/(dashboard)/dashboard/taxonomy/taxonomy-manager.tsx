@@ -187,21 +187,61 @@ export function TaxonomyManager() {
     reset();
     const stamp = nowStamp();
     try {
+      const pair = (ar: string, en: string) => {
+        const a = ar.trim();
+        const e = en.trim();
+        return { ar: a || e, en: e || a };
+      };
       const payload = {
-        categories: categories.map((item, index) => ({
-          ...item,
-          slug: item.slug || slugify(item.name.en || item.name.ar) || item.id,
-          order: index,
-          updatedAt: stamp,
-        })),
-        brands: brands.map((item, index) => ({
-          ...item,
-          slug: item.slug || slugify(item.name.en || item.name.ar) || item.id,
-          order: index,
-          updatedAt: stamp,
-        })),
+        categories: categories.map((item, index) => {
+          const name = pair(item.name.ar, item.name.en);
+          const description = pair(
+            item.description.ar || name.ar,
+            item.description.en || name.en,
+          );
+          return {
+            ...item,
+            name,
+            description,
+            slug: item.slug || slugify(name.en || name.ar) || item.id,
+            seo: {
+              ...item.seo,
+              title: pair(item.seo.title.ar || name.ar, item.seo.title.en || name.en),
+              description: pair(
+                item.seo.description.ar || description.ar,
+                item.seo.description.en || description.en,
+              ),
+            },
+            order: index,
+            updatedAt: stamp,
+          };
+        }),
+        brands: brands.map((item, index) => {
+          const name = pair(item.name.ar, item.name.en);
+          const description = pair(
+            item.description.ar || name.ar,
+            item.description.en || name.en,
+          );
+          return {
+            ...item,
+            name,
+            description,
+            slug: item.slug || slugify(name.en || name.ar) || item.id,
+            seo: {
+              ...item.seo,
+              title: pair(item.seo.title.ar || name.ar, item.seo.title.en || name.en),
+              description: pair(
+                item.seo.description.ar || description.ar,
+                item.seo.description.en || description.en,
+              ),
+            },
+            order: index,
+            updatedAt: stamp,
+          };
+        }),
         tags: tags.map((item, index) => ({
           ...item,
+          name: pair(item.name.ar, item.name.en),
           slug: item.slug || slugify(item.name.en || item.name.ar) || item.id,
           order: index,
           updatedAt: stamp,

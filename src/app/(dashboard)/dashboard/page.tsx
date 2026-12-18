@@ -21,7 +21,7 @@ export default async function DashboardPage() {
     {
       href: "/dashboard/products",
       title: "المنتجات",
-      desc: "أضف منتجًا بكل تفاصيله: الصور، السعر، المخزون، الخيارات والمواصفات.",
+      desc: "اختار شركة أو قسم، اعرض المنتجات المنشورة، وأضف أو عدّل منتجًا بسهولة.",
       Icon: Package,
     },
     {

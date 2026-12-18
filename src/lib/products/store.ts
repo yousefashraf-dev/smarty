@@ -7,6 +7,7 @@ import { buildDemoCatalog } from "@/lib/catalog/demo";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { buildProduct, deriveProductFields } from "@/lib/products/derive";
 import type { ProductInput } from "@/schemas/product";
+import { generateProductSku } from "@/lib/products/prepare";
 import type { FirestoreTimestamp, Product } from "@/types/models";
 
 const DATA_DIR = path.join(process.cwd(), ".data");
@@ -226,6 +227,7 @@ export async function duplicateProduct(id: string): Promise<Product> {
   const source = await getProduct(id);
   if (!source) throw new Error("Product not found");
   const input = toProductInput(source);
+  const baseSku = generateProductSku();
   return createProduct({
     ...input,
     slug: `${input.slug}-copy-${Math.random().toString(36).slice(2, 5)}`,
@@ -233,6 +235,11 @@ export async function duplicateProduct(id: string): Promise<Product> {
       ar: `${input.name.ar} (نسخة)`,
       en: `${input.name.en} (copy)`,
     },
+    baseSku,
+    variants: input.variants.map((variant, index) => ({
+      ...variant,
+      sku: `${baseSku}-V${index + 1}`,
+    })),
     active: false,
   });
 }

@@ -6,6 +6,7 @@ import { Logo } from "@/components/brand/logo";
 import { verifyAdminSession } from "@/lib/auth/session";
 import { LogoutButton } from "./logout-button";
 import { OrdersBell } from "./orders-bell";
+import { DashboardBackButton } from "./back-button";
 import "@/app/globals.css";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default async function DashboardLayout({
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
+                {session && <DashboardBackButton />}
                 {session && <OrdersBell />}
                 {session && <LogoutButton />}
                 <Link

@@ -9,6 +9,7 @@ import {
   updateProduct,
 } from "@/lib/products/store";
 import { removeImage } from "@/lib/storage";
+import { prepareProductPayload } from "@/lib/products/prepare";
 import { productInputSchema } from "@/schemas/product";
 import type { Product } from "@/types/models";
 
@@ -82,10 +83,12 @@ export async function PATCH(request: Request, { params }: Ctx) {
     }
 
     const json = await request.json();
-    const input = productInputSchema.parse({
-      ...toProductInput(before),
-      ...(json && typeof json === "object" ? json : {}),
-    });
+    const input = productInputSchema.parse(
+      prepareProductPayload({
+        ...toProductInput(before),
+        ...(json && typeof json === "object" ? json : {}),
+      }),
+    );
     const product = await updateProduct(id, input);
 
     const beforeIds = new Set(imageIds(before));

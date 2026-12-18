@@ -117,7 +117,7 @@ const productBaseSchema = z.object({
   shortDescription: shortLocalizedTextSchema,
   description: localizedTextSchema,
   categoryId: idSchema,
-  brandId: idSchema,
+  brandId: idSchema.or(z.literal("")),
   tagIds: z.array(idSchema).max(30),
 
   images: z.array(productImageSchema).min(1, "At least one image is required"),
@@ -138,7 +138,7 @@ const productBaseSchema = z.object({
 
   whatsInBox: localizedTextSchema,
   warranty: localizedTextSchema,
-  baseSku: z.string().trim().min(1).max(80),
+  baseSku: z.string().trim().max(80).default(""),
 
   price: z.number().min(0).max(10_000_000),
   discount: discountSchema,
