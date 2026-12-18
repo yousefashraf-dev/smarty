@@ -58,3 +58,6 @@ ui-debug.log
 
 # evitare di caricare 'استيف'
 استيف
+
+# local supplier catalogs (never commit)
+/*.pdf
